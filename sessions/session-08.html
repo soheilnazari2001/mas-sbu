@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جلسه ۸ · مسائل ارضای محدودیت توزیع‌شده (DisCSP)، مدل‌سازی رنگ‌آمیزی گراف و هرس دامنه — سیستم‌های چندعامله</title>
+<meta name="description" content="جایگاه مسائل ارضای محدودیت توزیع‌شده (DisCSP) در سیستم‌های چندعامله، سناریوهای RoboCup و شبکه‌های سنسوری و تخصیص کانال، فرمول‌بندی سه‌تایی 𝒫 = ⟨X, D, C⟩، مدل‌سازی رنگ‌آمیزی گراف با محدودیت‌های دوبه‌دو، ویژگی‌های صحت و کامل بودن و خاتمه‌پذیری، و الگوریتم فیلترینگ دامنه با تابع Revise و رزولوشن تکی.">
+<meta name="theme-color" content="#0b0f17">
+<script>(function(){try{var t=localStorage.getItem("nlp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/mas-logo-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mas-theme.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+
+<header class="session-topbar">
+  <div class="container inner">
+    <a class="brand-logo brand-logo--sm" href="../index.html" aria-label="صفحه اصلی"><img src="../assets/img/mas-logo.svg" alt=""></a>
+    <a class="back" href="../notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>یادداشت‌ها</span></a>
+    <div class="bar-title"><span class="mono">S۰۸</span>مسائل ارضای محدودیت توزیع‌شده، رنگ‌آمیزی گراف و هرس دامنه</div>
+    <nav class="topbar-nav" aria-label="ناوبری اصلی">
+      <a href="../index.html">خانه</a>
+      <a href="../notes.html" aria-current="page">یادداشت جلسات</a>
+      <a href="../index.html#grading">ارزشیابی و پروژه</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" type="button" data-print aria-label="چاپ صفحه" title="چاپ صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر پوسته" title="تغییر پوسته"><svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <div class="session-layout">
+    <article class="session-main">
+      <header class="session-hero">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="../index.html">خانه</a><span class="sep">/</span>
+          <a href="../notes.html">یادداشت جلسات</a><span class="sep">/</span>
+          <span>جلسه ۸</span>
+        </nav>
+        <div class="session-kicker">
+          <span class="badge badge--live">جلسه ۰۸</span>
+          <span class="tag tag--brand">سیستم‌های چندعامله</span>
+        </div>
+        <h1>مسائل ارضای محدودیت توزیع‌شده (DisCSP)، مدل‌سازی رنگ‌آمیزی گراف و هرس دامنه</h1>
+        <div class="h1-en" dir="ltr">Distributed Constraint Satisfaction Problems (DisCSP), Graph Coloring Abstraction &amp; Domain Pruning</div>
+
+
+        <div class="session-summary"><strong>خلاصه: </strong>جایگاه <span class="mono" dir="ltr">DisCSP</span> در سیستم‌های چندعامله، سناریوهای <span class="mono" dir="ltr">RoboCup</span> و شبکه‌های سنسوری و تخصیص کانال، فرمول‌بندی سه‌تایی <span class="mono" dir="ltr">𝒫 = ⟨X, D, C⟩</span>، مدل‌سازی رنگ‌آمیزی گراف با شرط محدودیت‌های دوبه‌دو، ویژگی‌های صحت و کامل بودن و خاتمه‌پذیری، و الگوریتم فیلترینگ دامنه با تابع <span class="mono" dir="ltr">Revise</span> و رزولوشن تکی.</div>
+        <div class="session-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>دکتر منیره عبدوس</span></span>
+          <span class="mono" dir="ltr">Dr. Monireh Abdoos</span>
+        </div>
+      </header>
+
+      <details class="toc-mobile"><summary>فهرست مطالب</summary><ol><li><a href="#۱-مقدمه-و-جایگاه-مسائل-discsp">۱. مقدمه و جایگاه مسائل DisCSP</a></li>
+<li><a href="#۲-سناریوها-و-کاربردهای-عملیاتی">۲. سناریوها و کاربردهای عملیاتی</a></li>
+<li class="toc-sub"><a href="#۲-۱-سیستم-ربات-های-فوتبالیست">۲.۱. سیستم ربات‌های فوتبالیست</a></li>
+<li class="toc-sub"><a href="#۲-۲-شبکه-های-سنسوری-و-تخصیص-کانال">۲.۲. شبکه‌های سنسوری و تخصیص کانال</a></li>
+<li class="toc-sub"><a href="#۲-۳-مسیریابی-و-اشتراک-منابع">۲.۳. مسیریابی و اشتراک منابع</a></li>
+<li><a href="#۳-فرمول-بندی-رسمی-مسئله-discsp">۳. فرمول‌بندی رسمی مسئله DisCSP</a></li>
+<li><a href="#۴-مدل-سازی-ابستراکت-با-رنگ-آمیزی-گراف">۴. مدل‌سازی ابستراکت با رنگ‌آمیزی گراف</a></li>
+<li><a href="#۵-ویژگی-ها-و-دسته-بندی-الگوریتم-ها">۵. ویژگی‌ها و دسته‌بندی الگوریتم‌ها</a></li>
+<li><a href="#۶-الگوریتم-فیلترینگ-دامنه">۶. الگوریتم فیلترینگ دامنه</a></li>
+<li><a href="#۷-پرسش-و-پاسخ-های-کلاس-درس">۷. پرسش و پاسخ‌های کلاس درس</a></li>
+<li><a href="#۸-واژه-نامه-تخصصی">۸. واژه‌نامه تخصصی</a></li></ol></details>
+
+      <div class="prose">
+<p dir="rtl" lang="fa">این سند شامل جزوهٔ ساختاریافتهٔ جلسه هشتم درس سیستم‌های چندعامله (<span dir="ltr">Multi-Agent Systems</span>) است. در این جلسه، جایگاه مسائل ارضای محدودیت توزیع‌شده (<span dir="ltr">Distributed Constraint Satisfaction Problems - DisCSP</span>) در سیستم‌های چندعامله تبیین می‌شود، سناریوهای عملیاتی و کاربردهای آن مرور می‌گردد، فرمول‌بندی رسمی سه‌تایی مسئله ارائه می‌شود، مدل‌سازی ابستراکت با رنگ‌آمیزی گراف و شرط محدودیت‌های دوبه‌دو تحلیل می‌شود و در نهایت الگوریتم فیلترینگ دامنه و تابع تجدیدنظر (<span dir="ltr">Revise</span>) همراه با پرسش‌وپاسخ‌های واقعی کلاس بررسی می‌گردد.</p>
+
+<h2 id="۱-مقدمه-و-جایگاه-مسائل-discsp" dir="rtl" lang="fa">۱. مقدمه و جایگاه مسائل DisCSP در سیستم‌های چندعامله<span class="h-en" dir="ltr">Introduction &amp; Role of DisCSP</span></h2>
+<p dir="rtl" lang="fa">در سیستم‌های چندعامله (<span dir="ltr">Multi-Agent Systems - MAS</span>)، عامل‌ها به صورت هم‌روند و توزیع‌شده در یک محیط مشترک فعالیت می‌کنند. در طی این فعالیت‌ها، به دلیل ذات مسئله، محدودیت‌های فیزیکی، یا الگوی تعاملات، عامل‌ها دچار تعارضات و محدودیت‌ها (<span dir="ltr">Constraints</span>) می‌شوند. بررسی و حل این محدودیت‌ها نیازمند قالبی ریاضی و الگوریتمی تحت عنوان مسائل ارضای محدودیت توزیع‌شده (<span dir="ltr">Distributed Constraint Satisfaction Problems - DisCSP</span>) است.</p>
+<p dir="rtl" lang="fa">علاوه بر مباحث کلاسیک DisCSP، امروزه در تحقیقات پیشرفتهٔ هوش مصنوعی، ترکیب مدل‌های زبانی بزرگ (<span dir="ltr">Large Language Models - LLMs</span>) با سیستم‌های چندعامله (<span dir="ltr">LLM-based Multi-Agent Systems</span>) و ارتقای معماری‌های سنتی مانند BDI با استفاده از توانمندی استدلال LLMها به موضوعی داغ و پرکاربرد تبدیل شده است. با این حال، شالودهٔ استدلال و تخصیص منابع در این سیستم‌ها همچنان بر اصول DisCSP استوار است.</p>
+
+<h2 id="۲-سناریوها-و-کاربردهای-عملیاتی" dir="rtl" lang="fa">۲. سناریوها و کاربردهای عملیاتی مسائل DisCSP<span class="h-en" dir="ltr">Scenarios &amp; Applications</span></h2>
+<p dir="rtl" lang="fa">محدودیت‌ها در سیستم‌های چندعامله در طیف وسیعی از کاربردها به شکل‌های مختلف ظاهر می‌شوند.</p>
+
+<h3 id="۲-۱-سیستم-ربات-های-فوتبالیست" dir="rtl" lang="fa">۲.۱. سیستم ربات‌های فوتبالیست<span class="h-en" dir="ltr">RoboCup &amp; Soccer Agents</span></h3>
+<p dir="rtl" lang="fa">در یک تیم رباتیک فوتبالیست، هدف کلی پوشش دادن کامل زمین و جلوگیری از گل خوردن یا گل زدن به حریف است. اگرچه در نگاه اول محدودیتی صریح دیده نمی‌شود، اما در عمل محدودیت‌های مهمی وجود دارد:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa">همهٔ بازیکنان نباید در یک گوشهٔ زمین تجمع کنند.</li>
+<li dir="rtl" lang="fa">آرایش دفاعی و هجوم باید به گونه‌ای باشد که کل زمین کاور شود.</li>
+<li dir="rtl" lang="fa">عامل‌ها نباید با یکدیگر برخورد فیزیکی داشته باشند.</li>
+</ul>
+<p dir="rtl" lang="fa">این عدم تجمع و توزیع مناسب عامل‌ها در فضا، نمونهٔ بارزی از ارضای محدودیت (<span dir="ltr">Constraint Satisfaction</span>) است که بدون کنترل‌کنندهٔ متمرکز و به صورت کاملاً توزیع‌شده انجام می‌گیرد.</p>
+
+<h3 id="۲-۲-شبکه-های-سنسوری-و-تخصیص-کانال" dir="rtl" lang="fa">۲.۲. شبکه‌های سنسوری و تخصیص کانال فرکانسی<span class="h-en" dir="ltr">Sensor Networks &amp; BTS Channel Allocation</span></h3>
+<p dir="rtl" lang="fa">در یک شبکهٔ سنسوری توزیع‌شده، سنسورها دارای نواحی پوشش (<span dir="ltr">Coverage Region</span>) تداخلی هستند:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>محدودیت:</strong> اگر دو سنسور دارای هم‌پوشانی پوششی (<span dir="ltr">Overlapping Coverage</span>) باشند، نباید از یک فرکانس یا کانال ارتباطی یکسان استفاده کنند، زیرا منجر به تداخل (<span dir="ltr">Conflict</span>) می‌شود.</li>
+<li dir="rtl" lang="fa">همین مسئله در دکل‌های مخابراتی موبایل (<span dir="ltr">BTS Cell Towers</span>) نیز وجود دارد که فرکانس‌های پوششی مجاور باید حتماً متفاوت باشند.</li>
+</ul>
+
+<h3 id="۲-۳-مسیریابی-و-اشتراک-منابع" dir="rtl" lang="fa">۲.۳. مسیریابی و اشتراک منابع<span class="h-en" dir="ltr">Resource Allocation &amp; Herding</span></h3>
+<p dir="rtl" lang="fa">در سناریوهای حرکت عامل‌ها یا گله‌رانی (<span dir="ltr">Herding</span>)، خروج هم‌زمان چند عامل از یک درب یا ورود دو عامل به یک خانهٔ شبکه در یک زمان امکان‌پذیر نیست. محدودیت این است که یک منبع مکانی در آنِ واحد فقط می‌تواند به یک عامل اختصاص یابد.</p>
+
+<h2 id="۳-فرمول-بندی-رسمی-مسئله-discsp" dir="rtl" lang="fa">۳. فرمول‌بندی رسمی مسئله DisCSP<span class="h-en" dir="ltr">Formal Formulation</span></h2>
+<p dir="rtl" lang="fa">مسئلهٔ ارضای محدودیت توزیع‌شده (DisCSP) به صورت یک سه‌تایی ریاضی نمایش داده می‌شود:</p>
+<div class="formula" dir="ltr" lang="en">𝒫 = ⟨X, D, C⟩</div>
+<p dir="rtl" lang="fa">اجزای اصلی:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>مجموعهٔ متغیرها (<span dir="ltr">X</span>):</strong> <span class="mono" dir="ltr">X = {x₁, x₂, …, xₙ}</span> — در حالت پایهٔ DisCSP، هر متغیر <span class="mono" dir="ltr">xᵢ</span> توسط یک عامل مجزا (<span dir="ltr">Agent i</span>) کنترل می‌شود.</li>
+<li dir="rtl" lang="fa"><strong>مجموعهٔ دامنه‌ها (<span dir="ltr">D</span>):</strong> <span class="mono" dir="ltr">D = {D₁, D₂, …, Dₙ}</span> — هر دامنهٔ <span class="mono" dir="ltr">Dᵢ</span> شامل مجموعه مقادیر ممکنی است که متغیر <span class="mono" dir="ltr">xᵢ</span> می‌تواند به خود بگیرد (مثلاً فرکانس‌ها یا رنگ‌های قابل انتخاب).</li>
+<li dir="rtl" lang="fa"><strong>مجموعهٔ محدودیت‌ها (<span dir="ltr">C</span>):</strong> <span class="mono" dir="ltr">C = {c₁, c₂, …, cₘ}</span> — هر محدودیت <span class="mono" dir="ltr">cₖ</span> رویکردی گزاره‌ای یا رابطه‌ای بین دسته‌ای از متغیرهاست که مقادیر مجاز یا غیرمجاز را مشخص می‌کند.</li>
+</ol>
+<p dir="rtl" lang="fa">مفروضات پایهٔ سیستم توزیع‌شده:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>ارتباطات محلی (<span dir="ltr">Local Communication</span>):</strong> عامل‌ها تنها با همسایگان مستقیم خود (عامل‌هایی که با آن‌ها محدودیت مشترک دارند) از طریق ارسال پیام (<span dir="ltr">Message Passing</span>) ارتباط دارند.</li>
+<li dir="rtl" lang="fa"><strong>ایستار همکاری (<span dir="ltr">Cooperative Setting</span>):</strong> همهٔ عامل‌ها هدف مشترکی برای حل مسئله و ارضای تمامی محدودیت‌ها دارند و رفتاری خصمانه ندارند.</li>
+<li dir="rtl" lang="fa"><strong>ارتباطات کامل و مرتب (<span dir="ltr">Perfect Communication &amp; In-Order Delivery</span>):</strong> پیام‌ها بدون نویز، افت یا مخدوش شدن، با تأخیر محدود اما به ترتیب ارسال (<span dir="ltr">FIFO</span>) به مقصد می‌رسند.</li>
+</ul>
+
+<h2 id="۴-مدل-سازی-ابستراکت-با-رنگ-آمیزی-گراف" dir="rtl" lang="fa">۴. مدل‌سازی ابستراکت با رنگ‌آمیزی گراف<span class="h-en" dir="ltr">Graph Coloring Abstraction</span></h2>
+<p dir="rtl" lang="fa">بسیاری از مسائل DisCSP را می‌توان به مسئلهٔ رنگ‌آمیزی گراف (<span dir="ltr">Graph Coloring</span>) نگاشت کرد:</p>
+<div class="table-scroll"><table dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">مفهوم در DisCSP</th><th dir="rtl" lang="fa">نگاشت در گراف</th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">عامل / متغیر (<span class="mono" dir="ltr">xᵢ</span>)</td><td dir="rtl" lang="fa">رأس یا نود گراف (<span dir="ltr">Node / Vertex</span>)</td></tr>
+<tr><td dir="rtl" lang="fa">مقادیر دامنه (<span class="mono" dir="ltr">Dᵢ</span>)</td><td dir="rtl" lang="fa">رنگ‌های قابل انتخاب (<span dir="ltr">Colors</span>)</td></tr>
+<tr><td dir="rtl" lang="fa">محدودیت دوبه‌دو (<span dir="ltr">Binary Constraint</span>)</td><td dir="rtl" lang="fa">یال بین دو رأس (<span dir="ltr">Edge</span>)</td></tr>
+</tbody></table></div>
+<p dir="rtl" lang="fa"><strong>شرط اصلی امکان مدل‌سازی با رنگ‌آمیزی گراف:</strong> یک مسئلهٔ DisCSP تنها زمانی قابل تبدیل به گراف سادهٔ رنگ‌آمیزی است که تمام محدودیت‌ها دوبه‌دو (<span dir="ltr">Binary Constraints</span>) باشند؛ یعنی محدودیت مستقیماً بین دو متغیر <span class="mono" dir="ltr">xᵢ</span> و <span class="mono" dir="ltr">xⱼ</span> تعریف شده باشد (<span class="mono" dir="ltr">xᵢ ≠ xⱼ</span>).</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>مثال نقض:</strong> مسئلهٔ سودوکو (<span dir="ltr">Sudoku</span>) به دلیل وجود محدودیت روی مجموعه‌های ۹تایی از متغیرها در سطرها، ستون‌ها و مربعات، با گراف سادهٔ رنگ‌آمیزی قابل مدل‌سازی نیست و نیازمند هایپرگراف است.</li>
+</ul>
+
+<h2 id="۵-ویژگی-ها-و-دسته-بندی-الگوریتم-ها" dir="rtl" lang="fa">۵. ویژگی‌ها و دسته‌بندی الگوریتم‌های DisCSP<span class="h-en" dir="ltr">Algorithm Properties &amp; Classification</span></h2>
+<p dir="rtl" lang="fa">در ارزیابی الگوریتم‌های توزیع‌شده، سه ویژگی کلیدی مورد سنجش قرار می‌گیرند:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>صحت (<span dir="ltr">Soundness</span>):</strong> الگوریتم تنها پاسخ‌هایی را برمی‌گرداند که کاملاً معتبر بوده و هیچ محدودیتی را نقض نکنند.</li>
+<li dir="rtl" lang="fa"><strong>کامل بودن (<span dir="ltr">Completeness</span>):</strong> اگر پاسخی وجود داشته باشد، الگوریتم حتماً آن را پیدا می‌کند؛ و اگر پاسخی وجود نداشته باشد، عدم وجود پاسخ را اعلام می‌کند.</li>
+<li dir="rtl" lang="fa"><strong>خاتمه‌پذیری (<span dir="ltr">Termination</span>):</strong> الگوریتم در حلقهٔ بی‌انتها گیر نمی‌کند و در تعداد مراحل محدودی پایان می‌یابد.</li>
+</ol>
+<p dir="rtl" lang="fa">دو دستهٔ اصلی روش‌های حل:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>روش‌های بالا به پایین / پیش‌پردازش (<span dir="ltr">Top-down / Domain Pruning</span>):</strong> مانند فیلترینگ دامنه (<span dir="ltr">Filtering</span>) و هایپر رزولوشن (<span dir="ltr">Hyper-resolution</span>) که با هرس مقادیر غیرممکن، فضای مسئله را کوچک می‌کنند.</li>
+<li dir="rtl" lang="fa"><strong>روش‌های پایین به بالا / جستجو (<span dir="ltr">Bottom-up / Search Methods</span>):</strong> مانند بک‌ترکینگ ناهمگام (<span dir="ltr">Asynchronous Backtracking - ABT</span>).</li>
+</ul>
+
+<h2 id="۶-الگوریتم-فیلترینگ-دامنه" dir="rtl" lang="fa">۶. الگوریتم فیلترینگ دامنه<span class="h-en" dir="ltr">Domain Filtering &amp; Revise</span></h2>
+<p dir="rtl" lang="fa">الگوریتم فیلترینگ دامنه یک روش پیش‌پردازش است که بر پایهٔ رزولوشن تکی (<span dir="ltr">Unit Resolution</span>) کار می‌کند.</p>
+<p dir="rtl" lang="fa"><strong>اصل منطقی Unit Resolution:</strong> اگر گزارهٔ شرطی <span class="mono" dir="ltr">P ∧ Q → False</span> برقرار باشد (یعنی دو مقدار هم‌زمان نمی‌توانند انتخاب شوند)، با فرض درست بودن <span class="mono" dir="ltr">P</span>، می‌توان نتیجه گرفت که <span class="mono" dir="ltr">Q</span> باید نادرست باشد:</p>
+<div class="formula" dir="ltr" lang="en">(P ∧ Q → False) ∧ P ⟹ ¬Q</div>
+<p dir="rtl" lang="fa"><strong>تابع <span class="mono" dir="ltr">Revise(Agent i, Agent j)</span>:</strong> در این روش، عامل <span class="mono" dir="ltr">i</span> دامنهٔ خود <span class="mono" dir="ltr">Dᵢ</span> را نسبت به همسایه‌اش <span class="mono" dir="ltr">j</span> ارزیابی می‌کند. اگر برای یک مقدار <span class="mono" dir="ltr">v ∈ Dᵢ</span> هیچ مقدار سازگاری در دامنهٔ <span class="mono" dir="ltr">Dⱼ</span> وجود نداشته باشد، مقدار <span class="mono" dir="ltr">v</span> از <span class="mono" dir="ltr">Dᵢ</span> حذف (هرس) می‌گردد.</p>
+<p dir="rtl" lang="fa">نحوهٔ عملکرد تابع Revise:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa">به ازای هر مقدار <span class="mono" dir="ltr">v</span> در دامنهٔ <span class="mono" dir="ltr">Dᵢ</span>، بررسی می‌شود آیا مقداری مانند <span class="mono" dir="ltr">w</span> در <span class="mono" dir="ltr">Dⱼ</span> وجود دارد که محدودیت بین <span class="mono" dir="ltr">v</span> و <span class="mono" dir="ltr">w</span> را برآورده سازد.</li>
+<li dir="rtl" lang="fa">اگر هیچ مقدار سازگاری پیدا نشود، <span class="mono" dir="ltr">v</span> از <span class="mono" dir="ltr">Dᵢ</span> حذف می‌گردد.</li>
+<li dir="rtl" lang="fa">اگر دامنهٔ <span class="mono" dir="ltr">Dᵢ</span> تغییر کند، عامل <span class="mono" dir="ltr">i</span> پیام اطلاع‌رسانی بروزرسانی دامنه را به همسایگان خود ارسال می‌نماید.</li>
+</ol>
+<p dir="rtl" lang="fa">تحلیل کارایی و پیچیدگی فیلترینگ:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>پیچیدگی زمانی:</strong> پیچیدگی یک گذار فیلترینگ از مرتبهٔ <span class="mono" dir="ltr">O(n²)</span> است (که در مقایسه با پیچیدگی نمایی روش‌های جستجو بسیار کم‌هزینه است).</li>
+<li dir="rtl" lang="fa"><strong>محدودیت:</strong> فیلترینگ دامنه صحیح است اما کامل نیست. ممکن است در برخی مسائل بدون حذف هیچ مقداری متوقف شود در حالی که هنوز جواب نهایی مشخص نشده است؛ اما اگر دامنهٔ متغیری را تهی (<span class="mono" dir="ltr">∅</span>) کند، قطعاً نشان‌دهندهٔ عدم وجود جواب است.</li>
+</ul>
+
+<h2 id="۷-پرسش-و-پاسخ-های-کلاس-درس" dir="rtl" lang="fa">۷. پرسش و پاسخ‌های مطرح‌شده در کلاس درس<span class="h-en" dir="ltr">Classroom Q&amp;A</span></h2>
+<div class="qa-list">
+<details class="qa"><summary><span><strong>پرسش ۱:</strong> چه زمانی می‌توان یا نمی‌توان یک مسئلهٔ DisCSP را به رنگ‌آمیزی گراف تبدیل کرد؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> زمانی می‌توان مسئله را با رنگ‌آمیزی گراف مدل کرد که محدودیت‌ها (<span dir="ltr">Constraints</span>) دوبه‌دو (<span dir="ltr">Binary Constraints</span>) باشند؛ یعنی یال‌ها نشان‌دهندهٔ محدودیت بین دو نود باشند (مانند عدم هم‌پوشانی فرکانس دو سنسور مجاور). اگر محدودیت بین بیش از دو متغیر باشد (مانند سودوکو)، نمی‌توان آن را مستقیماً با گراف ساده مدل‌سازی کرد.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۲:</strong> آیا در اجرای الگوریتم فیلترینگ توزیع‌شده، همیشه از متغیری شروع می‌کنیم که تعداد حالت‌های کمتری در دامنه‌اش دارد؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> خیر؛ در یک سیستم توزیع‌شده هیچ مرکز کنترل یا مدیریت متمرکزی وجود ندارد که نوبت‌بندی کند. تمامی عامل‌ها به صورت هم‌روند (<span dir="ltr">Concurrent</span>) و مستقل دامنه‌های خود را ارزیابی و بروزرسانی می‌کنند.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۳:</strong> آیا در الگوریتم فیلترینگ، ارسال پیام بین عامل‌ها انجام می‌شود یا عامل‌ها هم‌زمان دامنه‌ها را آپدیت می‌کنند؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> هرگاه دامنهٔ یک عامل تغییر کند، آن تغییر را از طریق ارسال پیام به همسایگانش اطلاع‌رسانی می‌کند تا آن‌ها مجدداً تابع Revise را اجرا کنند. این فرایند به صورت هم‌روند انجام می‌شود و تغییر دامنه مانند یک تریگر (<span dir="ltr">Trigger</span>) عمل می‌کند.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۴:</strong> آیا انجام فیلترینگ دامنه‌ها از نظر عملی ارزش دارد، حتی اگر به جواب نهایی منجر نشود؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> بله؛ زیرا با اینکه ممکن است در برخی موارد دامنه هرس نشود، اما اگر حتی یک مقدار حذف شود، فضای درخت جستجوی نمایی را به شدت کوچک می‌کند. پیچیدگی زمانی فیلترینگ از مرتبهٔ <span class="mono" dir="ltr">O(n²)</span> است که در مقایسه با پیچیدگی نمایی بک‌ترکینگ بسیار ناچیز و کاملاً مقرون‌به‌صرفه است.</p></div></details>
+</div>
+
+<h2 id="۸-واژه-نامه-تخصصی" dir="rtl" lang="fa">۸. واژه‌نامه تخصصی جلسه هشتم<span class="h-en" dir="ltr">Session Glossary</span></h2>
+<div class="table-scroll"><table class="glossary-table" dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">اصطلاح فارسی</th><th dir="ltr" lang="en">معادل دقیق انگلیسی</th><th dir="rtl" lang="fa">تعریف و کاربرد در درس</th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">مسئلهٔ ارضای محدودیت توزیع‌شده</td><td dir="ltr" lang="en"><span class="mono">Distributed Constraint Satisfaction Problem - DisCSP</span></td><td dir="rtl" lang="fa">فرمول‌بندی ریاضی مسائل ارضای محدودیت در محیط‌های چندعامله بدون کنترل متمرکز.</td></tr>
+<tr><td dir="rtl" lang="fa">رنگ‌آمیزی گراف</td><td dir="ltr" lang="en"><span class="mono">Graph Coloring</span></td><td dir="rtl" lang="fa">مدل ابستراکت برای نگاشت متغیرها به نودها و محدودیت‌های دوبه‌دو به یال‌ها.</td></tr>
+<tr><td dir="rtl" lang="fa">رزولوشن تکی</td><td dir="ltr" lang="en"><span class="mono">Unit Resolution</span></td><td dir="rtl" lang="fa">قاعدهٔ استنتاج منطقی برای حذف مقادیر ناسازگار از دامنه.</td></tr>
+<tr><td dir="rtl" lang="fa">تابع تجدیدنظر</td><td dir="ltr" lang="en"><span class="mono">Revise Function</span></td><td dir="rtl" lang="fa">الگوریتم ارزیابی و هرس دامنه‌ها بر اساس محدودیت همسایگان.</td></tr>
+<tr><td dir="rtl" lang="fa">ارتباطات محلی</td><td dir="ltr" lang="en"><span class="mono">Local Communication</span></td><td dir="rtl" lang="fa">تبادل پیام بین عامل‌هایی که دارای محدودیت مشترک هستند.</td></tr>
+</tbody></table></div>
+      </div>
+
+      <div class="session-foot-note">
+        این صفحه یادداشت مطالعاتی دانشجویان بر اساس جلسهٔ کلاس درس سیستم‌های چندعامله (دکتر منیره عبدوس) است و جایگزین اعلام‌های رسمی استاد نیست.
+        <br>منبع: جزوهٔ اختصاصی جلسه ۸.
+      </div>
+
+      <nav class="session-nav" aria-label="ناوبری جلسات">
+        <a class="prev" href="session-07.html"><span class="sn-label">جلسهٔ قبل</span><span class="sn-title">جلسه ۰۷ — معماری BDI، راهبردهای تعهد و معماری‌های ترکیبی لایه‌ای</span></a>
+        <a class="next" href="session-09.html"><span class="sn-label">جلسهٔ بعد</span><span class="sn-title">جلسه ۰۹ — هایپر رزولوشن، نوگود و بک‌ترکینگ ناهمگام (ABT)</span></a>
+      </nav>
+    </article>
+
+    <aside class="toc" data-toc aria-label="فهرست مطالب">
+      <div class="toc-title">در این صفحه</div>
+      <ol><li><a href="#۱-مقدمه-و-جایگاه-مسائل-discsp">۱. مقدمه و جایگاه مسائل DisCSP</a></li>
+<li><a href="#۲-سناریوها-و-کاربردهای-عملیاتی">۲. سناریوها و کاربردهای عملیاتی</a></li>
+<li class="toc-sub"><a href="#۲-۱-سیستم-ربات-های-فوتبالیست">۲.۱. سیستم ربات‌های فوتبالیست</a></li>
+<li class="toc-sub"><a href="#۲-۲-شبکه-های-سنسوری-و-تخصیص-کانال">۲.۲. شبکه‌های سنسوری و تخصیص کانال</a></li>
+<li class="toc-sub"><a href="#۲-۳-مسیریابی-و-اشتراک-منابع">۲.۳. مسیریابی و اشتراک منابع</a></li>
+<li><a href="#۳-فرمول-بندی-رسمی-مسئله-discsp">۳. فرمول‌بندی رسمی مسئله DisCSP</a></li>
+<li><a href="#۴-مدل-سازی-ابستراکت-با-رنگ-آمیزی-گراف">۴. مدل‌سازی ابستراکت با رنگ‌آمیزی گراف</a></li>
+<li><a href="#۵-ویژگی-ها-و-دسته-بندی-الگوریتم-ها">۵. ویژگی‌ها و دسته‌بندی الگوریتم‌ها</a></li>
+<li><a href="#۶-الگوریتم-فیلترینگ-دامنه">۶. الگوریتم فیلترینگ دامنه</a></li>
+<li><a href="#۷-پرسش-و-پاسخ-های-کلاس-درس">۷. پرسش و پاسخ‌های کلاس درس</a></li>
+<li><a href="#۸-واژه-نامه-تخصصی">۸. واژه‌نامه تخصصی</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-brand" style="margin-bottom:14px">
+      <span class="brand-logo" aria-hidden="true"><img src="../assets/img/mas-logo.svg" alt=""></span>
+      <span><strong>سیستم‌های چندعامله</strong><span>MAS · Multi-Agent Systems</span></span>
+    </div>
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> — سیستم‌های چندعامله · یادداشت‌های درسی دانشجویان</span>
+      <span class="mono">MAS · Multi-Agent Systems</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/mas-fun.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

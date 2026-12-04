@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جلسه ۹ · هایپر رزولوشن، نوگود و الگوریتم بک‌ترکینگ ناهمگام (ABT) — سیستم‌های چندعامله</title>
+<meta name="description" content="هایپر رزولوشن و تولید محدودیت‌های جدید، نوگود و لینک پویا، الگوریتم بک‌ترکینگ ناهمگام ABT با اولویت‌بندی عامل‌ها و Agent_View، پیام‌های ok? و nogood، تحلیل گام‌به‌گام ۴ وزیر و شرایط خاتمه با شبکهٔ ساکت یا نوگود تهی.">
+<meta name="theme-color" content="#0b0f17">
+<script>(function(){try{var t=localStorage.getItem("nlp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/mas-logo-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mas-theme.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+
+<header class="session-topbar">
+  <div class="container inner">
+    <a class="brand-logo brand-logo--sm" href="../index.html" aria-label="صفحه اصلی"><img src="../assets/img/mas-logo.svg" alt=""></a>
+    <a class="back" href="../notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>یادداشت‌ها</span></a>
+    <div class="bar-title"><span class="mono">S۰۹</span>هایپر رزولوشن، نوگود و الگوریتم بک‌ترکینگ ناهمگام (ABT)</div>
+    <nav class="topbar-nav" aria-label="ناوبری اصلی">
+      <a href="../index.html">خانه</a>
+      <a href="../notes.html" aria-current="page">یادداشت جلسات</a>
+      <a href="../index.html#grading">ارزشیابی و پروژه</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" type="button" data-print aria-label="چاپ صفحه" title="چاپ صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر پوسته" title="تغییر پوسته"><svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <div class="session-layout">
+    <article class="session-main">
+      <header class="session-hero">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="../index.html">خانه</a><span class="sep">/</span>
+          <a href="../notes.html">یادداشت جلسات</a><span class="sep">/</span>
+          <span>جلسه ۹</span>
+        </nav>
+        <div class="session-kicker">
+          <span class="badge badge--live">جلسه ۰۹</span>
+          <span class="tag tag--brand">سیستم‌های چندعامله</span>
+        </div>
+        <h1>هایپر رزولوشن، تولید محدودیت‌های جدید (Nogood) و الگوریتم بک‌ترکینگ ناهمگام (ABT)</h1>
+        <div class="h1-en" dir="ltr">Hyper-resolution, Nogood Generation &amp; Asynchronous Backtracking (ABT)</div>
+
+
+        <div class="session-summary"><strong>خلاصه: </strong>تعمیم استنتاج منطقی با هایپر رزولوشن، تولید نوگود و ایجاد لینک پویا، الگوریتم بک‌ترکینگ ناهمگام <span class="mono" dir="ltr">ABT</span> با اولویت‌بندی کامل و <span class="mono" dir="ltr">Agent_View</span>، پیام‌های <span class="mono" dir="ltr">ok?</span> و <span class="mono" dir="ltr">nogood</span>، تحلیل گام‌به‌گام ۴ وزیر و شرایط خاتمه با شبکهٔ ساکت یا نوگود تهی.</div>
+        <div class="session-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>دکتر منیره عبدوس</span></span>
+          <span class="mono" dir="ltr">Dr. Monireh Abdoos</span>
+        </div>
+      </header>
+
+      <details class="toc-mobile"><summary>فهرست مطالب</summary><ol><li><a href="#۱-تعمیم-استنتاج-منطقی-هایپر-رزولوشن">۱. تعمیم استنتاج منطقی: هایپر رزولوشن</a></li>
+<li class="toc-sub"><a href="#۱-۱-فرمولبندی-هایپر-رزولوشن">۱.۱. فرمول‌بندی هایپر رزولوشن</a></li>
+<li><a href="#۲-مفهوم-نوگود-و-ایجاد-پویای-لینک-ها">۲. مفهوم نوگود و ایجاد پویای لینک‌ها</a></li>
+<li><a href="#۳-الگوریتم-بک-ترکینگ-ناهمگام-abt">۳. الگوریتم بک‌ترکینگ ناهمگام (ABT)</a></li>
+<li class="toc-sub"><a href="#۳-۱-اصول-بنیادی-الگوریتم-abt">۳.۱. اصول بنیادی الگوریتم ABT</a></li>
+<li><a href="#۴-انواع-پیام-ها-و-مکانیسم-کار">۴. انواع پیام‌ها و مکانیسم کار در ABT</a></li>
+<li class="toc-sub"><a href="#۴-۱-رویه-بررسی-دیدگاه-محلی">۴.۱. رویه بررسی دیدگاه محلی</a></li>
+<li><a href="#۵-تحلیل-گام-به-گام-۴-وزیر">۵. تحلیل گام‌به‌گام ۴ وزیر</a></li>
+<li><a href="#۶-شرایط-خاتمه-و-پایداری-شبکه">۶. شرایط خاتمه و پایداری شبکه</a></li>
+<li><a href="#۷-پرسش-و-پاسخ-های-کلاس-درس">۷. پرسش و پاسخ‌های کلاس درس</a></li>
+<li><a href="#۸-واژه-نامه-تخصصی">۸. واژه‌نامه تخصصی</a></li></ol></details>
+
+      <div class="prose">
+<p dir="rtl" lang="fa">این سند شامل جزوهٔ ساختاریافتهٔ جلسه نهم درس سیستم‌های چندعامله (<span dir="ltr">Multi-Agent Systems</span>) است. در این جلسه، قاعدهٔ استنتاجی هایپر رزولوشن به عنوان تعمیم رزولوشن تکی معرفی می‌شود، مفهوم نوگود و ایجاد پویای لینک‌ها در گراف محدودیت توضیح داده می‌شود و الگوریتم بک‌ترکینگ ناهمگام (ABT) به همراه پیام‌ها، رویه‌های محلی، تحلیل گام‌به‌گام مسئلهٔ ۴ وزیر و شرایط خاتمه تشریح می‌گردد.</p>
+
+<h2 id="۱-تعمیم-استنتاج-منطقی-هایپر-رزولوشن" dir="rtl" lang="fa">۱. تعمیم استنتاج منطقی: هایپر رزولوشن<span class="h-en" dir="ltr">Hyper-resolution</span></h2>
+<p dir="rtl" lang="fa">در جلسه گذشته با رزولوشن تکی (<span dir="ltr">Unit Resolution</span>) در الگوریتم فیلترینگ آشنا شدیم. برای ارتقای قدرت استنتاج و هرس دامنه‌ها، الگوریتم پیشرفته‌تری به نام هایپر رزولوشن (<span dir="ltr">Hyper-resolution</span>) معرفی می‌شود.</p>
+
+<h3 id="۱-۱-فرمولبندی-هایپر-رزولوشن" dir="rtl" lang="fa">۱.۱. فرمول‌بندی هایپر رزولوشن</h3>
+<p dir="rtl" lang="fa">فرض کنید برای متغیر <span class="mono" dir="ltr">x₁</span> دامنه‌ای شامل مقادیر <span class="mono" dir="ltr">{v₁, v₂, …, v<sub>k</sub>}</span> وجود دارد که به صورت یک فصل منطقی (<span dir="ltr">Disjunction</span>) ظاهر می‌شود:</p>
+<div class="formula" dir="ltr" lang="en">x₁ = v₁ ∨ x₁ = v₂ ∨ … ∨ x₁ = v<sub>k</sub></div>
+<p dir="rtl" lang="fa">از طرف دیگر، محدودیت‌های بین <span class="mono" dir="ltr">x₁</span> و سایر متغیرها به صورت نقیض عطف (<span dir="ltr">Negated Conjunctions</span>) بیان می‌شوند:</p>
+<div class="formula" dir="ltr" lang="en">¬(x₁ = v₁ ∧ x₂ = w₁)<br>¬(x₁ = v₂ ∧ x₃ = w₂)</div>
+<p dir="rtl" lang="fa">با ترکیب این عبارات منطقی از طریق Hyper-resolution، متغیر <span class="mono" dir="ltr">x₁</span> حذف شده و یک محدودیت جدید (<span dir="ltr">New Constraint</span>) مستقیم بین متغیرهای <span class="mono" dir="ltr">x₂</span> و <span class="mono" dir="ltr">x₃</span> به دست می‌آید:</p>
+<div class="formula" dir="ltr" lang="en">⇒ ¬(x₂ = w₁ ∧ x₃ = w₂)</div>
+<p dir="rtl" lang="fa">ویژگی‌های هایپر رزولوشن:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>صحت و کامل بودن (<span dir="ltr">Sound &amp; Complete</span>):</strong> این روش بر پایه قواعد منطقی اثبات‌پذیر است و در صورت وجود جواب آن را پیدا می‌کند.</li>
+<li dir="rtl" lang="fa"><strong>چالش عملیاتی:</strong> هایپر رزولوشن می‌تواند منجر به تولید انباشته و نمایی محدودیت‌های جدید شود که حافظه و زمان پردازش را در مسائل بزرگ مستهلک می‌سازد.</li>
+</ul>
+
+<h2 id="۲-مفهوم-نوگود-و-ایجاد-پویای-لینک-ها" dir="rtl" lang="fa">۲. مفهوم نوگود و ایجاد پویای لینک‌ها<span class="h-en" dir="ltr">Nogood &amp; Dynamic Link Creation</span></h2>
+<p dir="rtl" lang="fa">در مسئله DisCSP، به هر ترکیب ناسازگاری از مقادیر متغیرها که منجر به نقض محدودیت می‌شود، یک نوگود (<span dir="ltr">Nogood</span>) گفته می‌شود.</p>
+<p dir="rtl" lang="fa">هنگامی که عاملی مانند <span class="mono" dir="ltr">x₃</span> از طریق هایپر رزولوشن یا بررسی دامنه‌اش متوجه می‌شود که ترکیب مقادیر متغیرهای <span class="mono" dir="ltr">x₁</span> و <span class="mono" dir="ltr">x₂</span> مانع از انتخاب هرگونه مقداری برای <span class="mono" dir="ltr">x₃</span> می‌شود، یک Nogood جدید تولید می‌کند:</p>
+<div class="formula" dir="ltr" lang="en">Nogood: ¬(x₁ = v<sub>a</sub> ∧ x₂ = v<sub>b</sub>)</div>
+<p dir="rtl" lang="fa">حتی اگر در گراف اولیه هیچ یالی بین <span class="mono" dir="ltr">x₁</span> و <span class="mono" dir="ltr">x₂</span> وجود نداشته باشد، با تولید این Nogood، یک لینک پویا (<span dir="ltr">Dynamic Link</span>) بین آن‌ها در گراف محدودیت‌ها ایجاد شده و عامل‌ها از این محدودیت جدید مطلع می‌گردند.</p>
+
+<h2 id="۳-الگوریتم-بک-ترکینگ-ناهمگام-abt" dir="rtl" lang="fa">۳. الگوریتم بک‌ترکینگ ناهمگام (ABT)<span class="h-en" dir="ltr">Asynchronous Backtracking</span></h2>
+<p dir="rtl" lang="fa">الگوریتم بک‌ترکینگ ناهمگام (ABT)، الگوریتم پایه و مرجع برای حل توزیع‌شده DisCSP به روش جستجو است.</p>
+
+<h3 id="۳-۱-اصول-بنیادی-الگوریتم-abt" dir="rtl" lang="fa">۳.۱. اصول بنیادی الگوریتم ABT</h3>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>اولویت‌بندی کامل عامل‌ها (<span dir="ltr">Total Ordering / Priority</span>):</strong> به منظور جلوگیری از ایجاد حلقه‌های بی‌انتها (<span dir="ltr">Infinite Cycles</span>)، یک ترتیب یا اولویت ثابت بین عامل‌ها تعریف می‌شود (مثلاً <span class="mono" dir="ltr">x₁ &gt; x₂ &gt; x₃ &gt; x₄</span>).
+<ul dir="auto"><li dir="rtl" lang="fa">جهت پیام‌های اساینمنت همواره از اولویت بالاتر به اولویت پایین‌تر است.</li></ul></li>
+<li dir="rtl" lang="fa"><strong>دیدگاه عامل (<span class="mono" dir="ltr">Agent_View / Local_View</span>):</strong> هر عامل یک ساختار داده داخلی به نام <span class="mono" dir="ltr">Agent_View</span> نگه‌داری می‌کند که آخرین مقادیر دریافت‌شده از عامل‌های با اولویت بالاترِ مجاور را در خود ذخیره می‌سازد.</li>
+</ol>
+
+<h2 id="۴-انواع-پیام-ها-و-مکانیسم-کار" dir="rtl" lang="fa">۴. انواع پیام‌ها و مکانیسم کار در ABT<span class="h-en" dir="ltr">Messages &amp; Local Procedures</span></h2>
+<p dir="rtl" lang="fa">در الگوریتم ABT دو نوع پیام اصلی مبادله می‌شود:</p>
+<div class="table-scroll"><table dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">نوع پیام</th><th dir="rtl" lang="fa">فرستنده</th><th dir="rtl" lang="fa">گیرنده</th><th dir="rtl" lang="fa">محتوا و هدف</th></tr></thead><tbody>
+<tr><td dir="ltr" lang="en"><span class="mono">ok?</span></td><td dir="rtl" lang="fa">عامل اولویت بالاتر</td><td dir="rtl" lang="fa">عامل اولویت پایین‌تر</td><td dir="rtl" lang="fa">اعلام مقدار انتخاب‌شده جدید جهت تطبیق</td></tr>
+<tr><td dir="ltr" lang="en"><span class="mono">nogood</span></td><td dir="rtl" lang="fa">عامل اولویت پایین‌تر</td><td dir="rtl" lang="fa">پایین‌ترین عامل اولویت بالاترِ درگیر</td><td dir="rtl" lang="fa">اعلام بن‌بست و درخواست تغییر مقدار</td></tr>
+</tbody></table></div>
+
+<h3 id="۴-۱-رویه-بررسی-دیدگاه-محلی" dir="rtl" lang="fa">۴.۱. رویه بررسی دیدگاه محلی</h3>
+<p dir="rtl" lang="fa"><strong>دریافت پیام <span class="mono" dir="ltr">ok?(x<sub>j</sub>, v<sub>j</sub>)</span>:</strong></p>
+<ul dir="auto">
+<li dir="rtl" lang="fa">افزودن مقدار <span class="mono" dir="ltr">(x<sub>j</sub>, v<sub>j</sub>)</span> به دیدگاه عامل (<span class="mono" dir="ltr">Agent_View</span>).</li>
+<li dir="rtl" lang="fa">فراخوانی رویه بررسی دیدگاه محلی (<span class="mono" dir="ltr">Check_Agent_View</span>).</li>
+</ul>
+<p dir="rtl" lang="fa"><strong>رویه <span class="mono" dir="ltr">Check_Agent_View</span>:</strong></p>
+<ul dir="auto">
+<li dir="rtl" lang="fa">اگر مقدار فعلی <span class="mono" dir="ltr">x<sub>i</sub></span> با <span class="mono" dir="ltr">Agent_View</span> سازگار باشد، نیازی به اقدام نیست.</li>
+<li dir="rtl" lang="fa">اگر مقدار فعلی ناسازگار بوده اما مقدار دیگری مانند <span class="mono" dir="ltr">v</span> در دامنه <span class="mono" dir="ltr">D<sub>i</sub></span> وجود داشته باشد که با <span class="mono" dir="ltr">Agent_View</span> سازگار است، عامل مقدار خود را به <span class="mono" dir="ltr">v</span> تغییر داده و پیام <span class="mono" dir="ltr">ok?(x<sub>i</sub>, v)</span> را به تمامی همسایگان با اولویت پایین‌تر ارسال می‌کند.</li>
+<li dir="rtl" lang="fa">اگر هیچ مقدار سازگاری در <span class="mono" dir="ltr">D<sub>i</sub></span> وجود نداشته باشد، عامل به بن‌بست رسیده است. در این حالت یک Nogood بر اساس <span class="mono" dir="ltr">Agent_View</span> ساخته می‌شود، پیام <span class="mono" dir="ltr">nogood</span> به عاملی که پایین‌ترین اولویت را در میان عامل‌های بالاتر درگیر دارد ارسال شده، و مقدار آن عامل از <span class="mono" dir="ltr">Agent_View</span> حذف می‌شود تا از ارسال پیام‌های تکراری جلوگیری گردد.</li>
+</ul>
+
+<h2 id="۵-تحلیل-گام-به-گام-۴-وزیر" dir="rtl" lang="fa">۵. تحلیل گام‌به‌گام ۴ وزیر<span class="h-en" dir="ltr">4-Queens Walkthrough</span></h2>
+<p dir="rtl" lang="fa">در مسئله ۴ وزیر (<span dir="ltr">4-Queens Problem</span>)، ۴ سطر صفحه شطرنج به ۴ عامل (<span class="mono" dir="ltr">x₁, x₂, x₃, x₄</span>) نگاشت می‌شوند. هر عامل باید شماره ستونی (۱ تا ۴) را برای وزیر خود انتخاب کند. اولویت عبارت است از: <span class="mono" dir="ltr">x₁ &gt; x₂ &gt; x₃ &gt; x₄</span>.</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>گام ۱ (مقداردهی اولیه هم‌روند):</strong> همه ۴ عامل همزمان ستون ۱ را انتخاب می‌کنند (<span class="mono" dir="ltr">x₁=1, x₂=1, x₃=1, x₄=1</span>).
+<ul dir="auto">
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₁</span> پیام <span class="mono" dir="ltr">ok?(x₁, 1)</span> را به <span class="mono" dir="ltr">x₂, x₃, x₄</span> ارسال می‌کند.</li>
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₂</span> پیام <span class="mono" dir="ltr">ok?(x₂, 1)</span> را به <span class="mono" dir="ltr">x₃, x₄</span> ارسال می‌کند.</li>
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₃</span> پیام <span class="mono" dir="ltr">ok?(x₃, 1)</span> را به <span class="mono" dir="ltr">x₄</span> ارسال می‌کند.</li>
+</ul></li>
+<li dir="rtl" lang="fa"><strong>گام ۲ (تطبیق محلی):</strong>
+<ul dir="auto">
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₂</span> با دریافت <span class="mono" dir="ltr">x₁=1</span> متوجه تعارض قطری/ستونی می‌شود. مقدار خود را به <span class="mono" dir="ltr">x₂=3</span> تغییر داده و <span class="mono" dir="ltr">ok?(x₂, 3)</span> را به پایین‌ترها می‌فرستد.</li>
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₃</span> با دریافت مقادیر <span class="mono" dir="ltr">x₁=1</span> و <span class="mono" dir="ltr">x₂=1</span> دچار تعارض شده و به خانه <span class="mono" dir="ltr">x₃=2</span> یا <span class="mono" dir="ltr">x₃=4</span> می‌رود.</li>
+</ul></li>
+<li dir="rtl" lang="fa"><strong>گام ۳ (برخورد به بن‌بست و تولید Nogood):</strong>
+<ul dir="auto">
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₄</span> با داشتن دیدگاه <span class="mono" dir="ltr">Agent_View = {(x₁, 1), (x₂, 3), (x₃, 2)}</span> به بن‌بست می‌رسد و هیچ خانه‌ای برای آن باقی نمی‌ماند.</li>
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₄</span> یک پیام <span class="mono" dir="ltr">nogood</span> تولید کرده و آن را به <span class="mono" dir="ltr">x₃</span> (که پایین‌ترین اولویت را بین عامل‌های بالاتر دارد) می‌فرستد.</li>
+<li dir="rtl" lang="fa">همزمان عامل <span class="mono" dir="ltr">x₄</span> مقدار <span class="mono" dir="ltr">x₃</span> را از <span class="mono" dir="ltr">Agent_View</span> خود حذف می‌کند تا منتظر تغییر <span class="mono" dir="ltr">x₃</span> بماند.</li>
+</ul></li>
+<li dir="rtl" lang="fa"><strong>گام ۴ (ارسال Nogood به لایه‌های بالاتر و حل مسئله):</strong>
+<ul dir="auto">
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">x₃</span> با دریافت <span class="mono" dir="ltr">nogood</span> متوجه می‌شود ترکیب قبلی نامعتبر است، مقدار خود را تغییر می‌دهد و پیام <span class="mono" dir="ltr">ok?</span> جدید ارسال می‌کند تا سرانجام شبکه به پایداری برسد.</li>
+</ul></li>
+</ol>
+
+<h2 id="۶-شرایط-خاتمه-و-پایداری-شبکه" dir="rtl" lang="fa">۶. شرایط خاتمه و پایداری شبکه<span class="h-en" dir="ltr">Termination &amp; Silent Network</span></h2>
+<p dir="rtl" lang="fa">الگوریتم ABT به دو روش خاتمه می‌یابد:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>رسیدن به جواب (<span dir="ltr">Silent Network</span>):</strong> هنگامی که تمام عامل‌ها مقادیر سازگاری انتخاب کنند، هیچ پیام <span class="mono" dir="ltr">ok?</span> یا <span class="mono" dir="ltr">nogood</span> جدیدی تولید نمی‌شود. شبکه اصطلاحاً ساکت (<span dir="ltr">Silent Network</span>) شده و مسئله با موفقیت حل می‌شود.</li>
+<li dir="rtl" lang="fa"><strong>اثبات عدم وجود جواب (<span dir="ltr">Empty Nogood</span>):</strong> اگر در طی فرایند استنتاج، یک نوگود تهی (<span dir="ltr">∅</span>) به دست آید یا بالاترین عامل اولویت نتواند هیچ مقداری انتخاب کند، الگوریتم پایان یافته و اعلام می‌کند که مسئله هیچ پاسخی ندارد.</li>
+</ol>
+
+<h2 id="۷-پرسش-و-پاسخ-های-کلاس-درس" dir="rtl" lang="fa">۷. پرسش و پاسخ‌های کلاس درس<span class="h-en" dir="ltr">Classroom Questions &amp; Answers</span></h2>
+<p dir="rtl" lang="fa">پرسش‌ها و پاسخ‌های این بخش بر اساس گفتگوهای واقعی کلاس درس در جلسه نهم تدوین شده‌اند:</p>
+<div class="qa-list">
+<details class="qa"><summary><span><strong>پرسش ۱:</strong> اگر یک عامل پیام Nogood تولید کند، آن را به کدام‌یک از عامل‌های با اولویت بالاتر ارسال می‌کند؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> طبق قرارگرفتن در الگوریتم ABT، پیام nogood به عاملی ارسال می‌شود که در میان عامل‌های با اولویت بالاترِ درگیر در آن nogood، پایین‌ترین اولویت (<span dir="ltr">Lowest Priority among Higher-Priority Agents</span>) را دارد. این کار به منظور جلوگیری از لود محاسباتی اضافی و مانع شدن از ایجاد سیکل‌های تکراری انجام می‌شود.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۲:</strong> چرا وقتی عامل پیام Nogood را ارسال می‌کند، باید آن مقدار را از Agent View خود پاک (Remove) کند؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> عامل فرستنده فرض می‌کند که با دریافت این nogood توسط عامل اولویت بالاتر، آن عامل حتماً مقدار خود را تغییر خواهد داد. اگر عامل فرستنده این مقدار را از Agent View خود حذف نکند، در سایکل‌های بعدی مجدداً پیام‌های تکراری بی‌دلیل ارسال خواهد شد و سیستم دچار لوپ تکرار پیام می‌شود.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۳:</strong> وقتی عامل پیامی دریافت می‌کند که مربوط به حالت فعلی‌اش نیست (مثلاً نوگودی برای مقداری که الان آن را انتخاب نکرده)، چه عملی انجام می‌دهد؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> عامل آن پیام را نادیده می‌گیرد (<span dir="ltr">Ignore</span> می‌کند)، چرا که آن پیام با وضعیت و اساینمنت فعلی او در Agent View ارتباطی ندارد.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۴:</strong> آیا مزیت الگوریتم‌های توزیع‌شده مانند ABT نسبت به الگوریتم‌های متمرکز این است که سریع‌تر اجرا می‌شوند؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> خیر، مزیت اصلی سرعت نیست! در واقع پیاده‌سازی توزیع‌شده به دلیل پیام‌رسانی‌های متعدد بسیار پیچیده‌تر است و حتی ممکن است زمان بیشتری ببرد. مزیت این است که در سیستم‌های واقعی که ذاتاً توزیع‌شده هستند و کنترل‌کننده متمرکزی وجود ندارد، عامل‌ها می‌توانند بدون نیاز به یک مرکز تصمیم‌گیری و به صورت غیرتمرکزی به توافق و حل مسئله برسند.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۵:</strong> چگونه متوجه می‌شویم که الگوریتم ABT پایان یافته است و به جواب رسیده است؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> وقتی هیچ پیام جدیدی در شبکه مبادله نشود و شبکه اصطلاحاً ساکت شود (<span dir="ltr">Silent Network</span>)، الگوریتم خاتمه یافته و تمامی عامل‌ها مقادیر سازگار را انتخاب کرده‌اند. همچنین اگر یک نوگود تهی (<span dir="ltr">∅</span>) توسط عاملی تولید شود، الگوریتم با اعلام عدم وجود جواب خاتمه می‌یابد.</p></div></details>
+</div>
+
+<h2 id="۸-واژه-نامه-تخصصی" dir="rtl" lang="fa">۸. واژه‌نامه تخصصی جلسه نهم<span class="h-en" dir="ltr">Session Glossary</span></h2>
+<div class="table-scroll"><table class="glossary-table" dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">اصطلاح فارسی</th><th dir="ltr" lang="en">معادل دقیق انگلیسی</th><th dir="rtl" lang="fa">تعریف و کاربرد در درس</th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">هایپر رزولوشن</td><td dir="ltr" lang="en"><span class="mono">Hyper-resolution</span></td><td dir="rtl" lang="fa">قاعده استنتاج منطقی برای ترکیب بندهای تعارض و تولید محدودیت‌های جدید.</td></tr>
+<tr><td dir="rtl" lang="fa">نوگود</td><td dir="ltr" lang="en"><span class="mono">Nogood</span></td><td dir="rtl" lang="fa">مجموعه اساینمنت‌های ناسازگار که منجر به نقض محدودیت در مسئله می‌شوند.</td></tr>
+<tr><td dir="rtl" lang="fa">بک‌ترکینگ ناهمگام</td><td dir="ltr" lang="en"><span class="mono">Asynchronous Backtracking (ABT)</span></td><td dir="rtl" lang="fa">الگوریتم توزیع‌شده جستجو بر پایه اولویت‌بندی عامل‌ها و پیام‌رسانی ناهمگام.</td></tr>
+<tr><td dir="rtl" lang="fa">دیدگاه عامل</td><td dir="ltr" lang="en"><span class="mono">Agent View / Local View</span></td><td dir="rtl" lang="fa">ساختار داده داخلی شامل آخرین مقادیر عامل‌های اولویت بالاتر.</td></tr>
+<tr><td dir="rtl" lang="fa">لینک پویا</td><td dir="ltr" lang="en"><span class="mono">Dynamic Link Creation</span></td><td dir="rtl" lang="fa">افزودن یال جدید به گراف محدودیت‌ها در اثر کشف Nogood جدید.</td></tr>
+<tr><td dir="rtl" lang="fa">شبکه ساکت</td><td dir="ltr" lang="en"><span class="mono">Silent Network</span></td><td dir="rtl" lang="fa">وضعیت پایداری در ABT که در آن هیچ پیامی تبادل نشده و جواب به دست آمده است.</td></tr>
+</tbody></table></div>
+      </div>
+
+      <div class="session-foot-note">
+        این صفحه یادداشت مطالعاتی دانشجویان بر اساس جلسهٔ کلاس درس سیستم‌های چندعامله (دکتر منیره عبدوس) است و جایگزین اعلام‌های رسمی استاد نیست.
+        <br>منبع: جزوهٔ اختصاصی جلسه ۹.
+      </div>
+
+      <nav class="session-nav" aria-label="ناوبری جلسات">
+        <a class="prev" href="session-08.html"><span class="sn-label">جلسهٔ قبل</span><span class="sn-title">جلسه ۰۸ — مسائل ارضای محدودیت توزیع‌شده (DisCSP)، رنگ‌آمیزی گراف و هرس دامنه</span></a>
+      </nav>
+    </article>
+
+    <aside class="toc" data-toc aria-label="فهرست مطالب">
+      <div class="toc-title">در این صفحه</div>
+      <ol><li><a href="#۱-تعمیم-استنتاج-منطقی-هایپر-رزولوشن">۱. تعمیم استنتاج منطقی: هایپر رزولوشن</a></li>
+<li class="toc-sub"><a href="#۱-۱-فرمولبندی-هایپر-رزولوشن">۱.۱. فرمول‌بندی هایپر رزولوشن</a></li>
+<li><a href="#۲-مفهوم-نوگود-و-ایجاد-پویای-لینک-ها">۲. مفهوم نوگود و ایجاد پویای لینک‌ها</a></li>
+<li><a href="#۳-الگوریتم-بک-ترکینگ-ناهمگام-abt">۳. الگوریتم بک‌ترکینگ ناهمگام (ABT)</a></li>
+<li class="toc-sub"><a href="#۳-۱-اصول-بنیادی-الگوریتم-abt">۳.۱. اصول بنیادی الگوریتم ABT</a></li>
+<li><a href="#۴-انواع-پیام-ها-و-مکانیسم-کار">۴. انواع پیام‌ها و مکانیسم کار در ABT</a></li>
+<li class="toc-sub"><a href="#۴-۱-رویه-بررسی-دیدگاه-محلی">۴.۱. رویه بررسی دیدگاه محلی</a></li>
+<li><a href="#۵-تحلیل-گام-به-گام-۴-وزیر">۵. تحلیل گام‌به‌گام ۴ وزیر</a></li>
+<li><a href="#۶-شرایط-خاتمه-و-پایداری-شبکه">۶. شرایط خاتمه و پایداری شبکه</a></li>
+<li><a href="#۷-پرسش-و-پاسخ-های-کلاس-درس">۷. پرسش و پاسخ‌های کلاس درس</a></li>
+<li><a href="#۸-واژه-نامه-تخصصی">۸. واژه‌نامه تخصصی</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-brand" style="margin-bottom:14px">
+      <span class="brand-logo" aria-hidden="true"><img src="../assets/img/mas-logo.svg" alt=""></span>
+      <span><strong>سیستم‌های چندعامله</strong><span>MAS · Multi-Agent Systems</span></span>
+    </div>
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> — سیستم‌های چندعامله · یادداشت‌های درسی دانشجویان</span>
+      <span class="mono">MAS · Multi-Agent Systems</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/mas-fun.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
