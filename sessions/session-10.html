@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جلسه ۱۰ · اولویت‌دهی پویا، الگوریتم WCS، خروج توزیع‌شده (DBA) و تحلیل انتقال فاز — سیستم‌های چندعامله</title>
+<meta name="description" content="اولویت‌دهی پویا و جستجوی تعهد ضعیف (WCS) با هیوریستیک Min-Conflicts، الگوریتم خروج توزیع‌شده (DBA) با مینیموم شبه‌محلی و افزایش وزن محدودیت‌ها، تحلیل انتقال فاز در مسائل CSP و تعمیم DisCSP به مسائل بهینه‌سازی محدودیت توزیع‌شده (DisCOP).">
+<meta name="theme-color" content="#0b0f17">
+<script>(function(){try{var t=localStorage.getItem("nlp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../assets/img/mas-logo-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mas-theme.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+
+<header class="session-topbar">
+  <div class="container inner">
+    <a class="brand-logo brand-logo--sm" href="../index.html" aria-label="صفحه اصلی"><img src="../assets/img/mas-logo.svg" alt=""></a>
+    <a class="back" href="../notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>یادداشت‌ها</span></a>
+    <div class="bar-title"><span class="mono">S۱۰</span>اولویت‌دهی پویا، الگوریتم WCS، خروج توزیع‌شده (DBA) و تحلیل انتقال فاز</div>
+    <nav class="topbar-nav" aria-label="ناوبری اصلی">
+      <a href="../index.html">خانه</a>
+      <a href="../notes.html" aria-current="page">یادداشت جلسات</a>
+      <a href="../index.html#grading">ارزشیابی و پروژه</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" type="button" data-print aria-label="چاپ صفحه" title="چاپ صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر پوسته" title="تغییر پوسته"><svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <div class="session-layout">
+    <article class="session-main">
+      <header class="session-hero">
+        <nav class="breadcrumb" aria-label="مسیر">
+          <a href="../index.html">خانه</a><span class="sep">/</span>
+          <a href="../notes.html">یادداشت جلسات</a><span class="sep">/</span>
+          <span>جلسه ۱۰</span>
+        </nav>
+        <div class="session-kicker">
+          <span class="badge badge--live">جلسه ۱۰</span>
+          <span class="tag tag--brand">سیستم‌های چندعامله</span>
+        </div>
+        <h1>اولویت‌دهی پویا در DisCSP، الگوریتم WCS، خروج توزیع‌شده (DBA) و تحلیل انتقال فاز</h1>
+        <div class="h1-en" dir="ltr">Dynamic Priority in DisCSP, WCS, Distributed Breakout (DBA) &amp; Phase Transition</div>
+
+
+        <div class="session-summary"><strong>خلاصه: </strong>راه‌کارهای پیشرفته برای غلبه بر گلوگاه‌های <span class="mono" dir="ltr">ABT</span>: جستجوی تعهد ضعیف (<span class="mono" dir="ltr">WCS</span>) با اولویت‌دهی پویا و هیوریستیک <span dir="ltr">Min-Conflicts</span>، الگوریتم خروج توزیع‌شده (<span class="mono" dir="ltr">DBA</span>) با مینیموم شبه‌محلی و افزایش وزن محدودیت‌ها، تحلیل انتقال فاز در مسائل <span class="mono" dir="ltr">CSP</span> و تعمیم <span class="mono" dir="ltr">DisCSP</span> به <span class="mono" dir="ltr">DisCOP</span>.</div>
+        <div class="session-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>دکتر منیره عبدوس</span></span>
+          <span class="mono" dir="ltr">Dr. Monireh Abdoos</span>
+        </div>
+      </header>
+
+      <details class="toc-mobile"><summary>فهرست مطالب</summary><ol><li><a href="#۱-مقدمه-و-چارچوب-مفهومی">۱. مقدمه و چارچوب مفهومی</a></li>
+<li><a href="#۲-مرور-الگوریتم-بک-ترکینگ-ناهمگام-و-چالش-های-کلیدی-آن">۲. مرور الگوریتم بک‌ترکینگ ناهمگام و چالش‌های کلیدی آن</a></li>
+<li class="toc-sub"><a href="#۲-۱-مکانیزم-تبادل-پیام-در-abt">۲.۱. مکانیزم تبادل پیام در ABT</a></li>
+<li class="toc-sub"><a href="#۲-۲-چالش-ها-و-نقاط-ضعف-کلیدی-الگوریتم-abt">۲.۲. چالش‌ها و نقاط ضعف کلیدی الگوریتم ABT</a></li>
+<li><a href="#۳-الگوریتم-جستجوی-تعهد-ضعیف-wcs">۳. الگوریتم جستجوی تعهد ضعیف (WCS)</a></li>
+<li class="toc-sub"><a href="#۳-۱-ایده-اصلی-و-تغییرات-نسبت-به-abt">۳.۱. ایده اصلی و تغییرات نسبت به ABT</a></li>
+<li class="toc-sub"><a href="#۳-۲-روند-الگوریتمی-و-مقایسه-ساختاری">۳.۲. روند الگوریتمی و مقایسه ساختاری</a></li>
+<li class="toc-sub"><a href="#۳-۳-ردپای-اجرایی-wcs-در-مسئله-۴-وزیر">۳.۳. ردپای اجرایی WCS در مسئله ۴-وزیر</a></li>
+<li><a href="#۴-ارزیابی-تجربی-و-تحلیل-انتقال-فاز-در-مسائل-csp">۴. ارزیابی تجربی و تحلیل انتقال فاز در مسائل CSP</a></li>
+<li class="toc-sub"><a href="#۴-۱-نتایج-تجربی-روی-مسئله-n-وزیر">۴.۱. نتایج تجربی روی مسئله N-وزیر</a></li>
+<li class="toc-sub"><a href="#۴-۲-تحلیل-پدیده-انتقال-فاز-و-سختی-مسائل">۴.۲. تحلیل پدیده انتقال فاز و سختی مسائل</a></li>
+<li><a href="#۵-الگوریتم-خروج-توزیع-شده-و-جستجوی-محلی-dba">۵. الگوریتم خروج توزیع‌شده و جستجوی محلی (DBA)</a></li>
+<li class="toc-sub"><a href="#۵-۱-ایده-پایه-و-پارادایم-پایین-به-بالا">۵.۱. ایده پایه و پارادایم پایین‌به‌بالا</a></li>
+<li class="toc-sub"><a href="#۵-۲-مفهوم-مینیموم-شبه-محلی">۵.۲. مفهوم مینیموم شبه‌محلی</a></li>
+<li class="toc-sub"><a href="#۵-۳-مکانیزم-افزایش-وزن-محدودیت-ها">۵.۳. مکانیزم افزایش وزن محدودیت‌ها</a></li>
+<li class="toc-sub"><a href="#۵-۴-ردپای-اجرایی-روی-گراف-۶-گرهی">۵.۴. ردپای اجرایی روی گراف ۶-گرهی</a></li>
+<li><a href="#۶-مقایسه-پارادایم-های-بالا-به-پایین-و-پایین-به-بالا-و-توسعه-به-discop">۶. مقایسه پارادایم‌های بالابه‌پایین و پایین‌به‌بالا و توسعه به DisCOP</a></li>
+<li class="toc-sub"><a href="#۶-۱-مقایسه-تحلیلی-دو-پارادایم">۶.۱. مقایسه تحلیلی دو پارادایم</a></li>
+<li class="toc-sub"><a href="#۶-۲-توسعه-به-مسائل-بهینه-سازی-محدودیت-توزیع-شده">۶.۲. توسعه به مسائل بهینه‌سازی محدودیت توزیع‌شده</a></li>
+<li><a href="#۷-پرسش-ها-و-پاسخ-های-کلاسی">۷. پرسش‌ها و پاسخ‌های کلاسی</a></li>
+<li><a href="#۸-واژه-نامه-تخصصی">۸. واژه‌نامه تخصصی</a></li></ol></details>
+
+      <div class="prose">
+<p dir="rtl" lang="fa">این سند شامل جزوهٔ ساختاریافتهٔ جلسه دهم درس سیستم‌های چندعامله (<span dir="ltr">Multi-Agent Systems</span>) است. در این جلسه راه‌کارهای پیشرفته برای غلبه بر گلوگاه‌های الگوریتم بک‌ترکینگ ناهمگام (<span class="mono" dir="ltr">ABT</span>) بررسی می‌شود: جستجوی تعهد ضعیف (<span class="mono" dir="ltr">WCS</span>) با اولویت‌دهی پویا و هیوریستیک حداقل تناقضات، الگوریتم خروج توزیع‌شده (<span class="mono" dir="ltr">DBA</span>) بر پایهٔ جستجوی محلی توزیع‌شده، تحلیل انتقال فاز در مسائل <span class="mono" dir="ltr">CSP</span> و تعمیم <span class="mono" dir="ltr">DisCSP</span> به مسائل بهینه‌سازی محدودیت توزیع‌شده (<span class="mono" dir="ltr">DisCOP</span>).</p>
+
+<h2 id="۱-مقدمه-و-چارچوب-مفهومی" dir="rtl" lang="fa">۱. مقدمه و چارچوب مفهومی<span class="h-en" dir="ltr">Introduction &amp; Conceptual Framework</span></h2>
+<p dir="rtl" lang="fa">در ادامه مباحث مسائل ارضای محدودیت توزیع‌شده (<span dir="ltr">Distributed Constraint Satisfaction Problems</span> - <span class="mono" dir="ltr">DisCSP</span>)، جلسه دهم به بررسی راه‌کارهای پیشرفته جهت غلبه بر محدودیت‌های الگوریتم بک‌ترکینگ ناهمگام (<span dir="ltr">Asynchronous Backtracking</span> - <span class="mono" dir="ltr">ABT</span>) اختصاص دارد. الگوریتم <span class="mono" dir="ltr">ABT</span> به عنوان یک روش کامل (<span dir="ltr">Complete</span>) و سیستماتیک، پایه محاسبات توزیع‌شده در <span class="mono" dir="ltr">DisCSP</span> را تشکیل می‌دهد، اما اولویت‌بندی ثابت (<span dir="ltr">Static Priority</span>) در آن موجب ایجاد گلوگاه‌های محاسباتی شدید و حجم بالای تبادل پیام در سیستم‌های پیچیده می‌گردد.</p>
+<p dir="rtl" lang="fa">در این جلسه، دو پارادایم اساسی جهت ارتقای کارایی بررسی می‌شوند:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>جستجوی تعهد ضعیف (<span dir="ltr">Weak-Commitment Search</span> - <span class="mono" dir="ltr">WCS</span>):</strong> الگوریتمی مبتنی بر اولویت‌دهی پویا (<span dir="ltr">Dynamic Priority</span>) و هیوریستیک حداقل تناقضات (<span class="mono" dir="ltr">Min-Conflicts</span>) که به عامل‌های تحت محدودیت شدید اجازه می‌دهد اولویت خود را به شکلی پویا افزایش داده و فضای جستجو را بسیار سریع‌تر هرس کنند.</li>
+<li dir="rtl" lang="fa"><strong>الگوریتم خروج توزیع‌شده (<span dir="ltr">Distributed Breakout Algorithm</span> - <span class="mono" dir="ltr">DBA</span>):</strong> الگوریتمی مبتنی بر جستجوی محلی توزیع‌شده (<span dir="ltr">Distributed Local Search</span>) و پارادایم پایین‌به‌بالا (<span dir="ltr">Bottom-Up</span>) که با تعریف مفهوم مینیموم شبه‌محلی (<span dir="ltr">Quasi-Local Minimum</span>) و مکانیزم افزایش وزن محدودیت‌ها (<span dir="ltr">Weight Escalation</span>)، به سرعت در فضای حالت پیش رفته و مسائل بزرگ را حل می‌کند.</li>
+</ol>
+
+<h2 id="۲-مرور-الگوریتم-بک-ترکینگ-ناهمگام-و-چالش-های-کلیدی-آن" dir="rtl" lang="fa">۲. مرور الگوریتم بک‌ترکینگ ناهمگام و چالش‌های کلیدی آن<span class="h-en" dir="ltr">Review of ABT &amp; Key Bottlenecks</span></h2>
+
+<h3 id="۲-۱-مکانیزم-تبادل-پیام-در-abt" dir="rtl" lang="fa">۲.۱. مکانیزم تبادل پیام در ABT</h3>
+<p dir="rtl" lang="fa">الگوریتم <span class="mono" dir="ltr">ABT</span> برای هماهنگی بین عامل‌ها از دو نوع پیام متضاد استفاده می‌کند:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>پیام <span class="mono" dir="ltr">ok?</span>:</strong> این پیام جهت اطلاع‌رسانی انتساب جدید (<span dir="ltr">New Assignment</span>) از سمت عامل‌های با اولویت بالاتر به عامل‌های با اولویت پایین‌تر ارسال می‌شود. دریافت پیام <span class="mono" dir="ltr">ok?</span> موجب فراخوانی تابع ارزیابی دیدگاه عامل (<span class="mono" dir="ltr">check_agent_view</span>) در عامل مقصد می‌شود.</li>
+<li dir="rtl" lang="fa"><strong>پیام <span class="mono" dir="ltr">nogood</span>:</strong> این پیام معادل عملیات بک‌ترکینگ (<span dir="ltr">Backtracking</span>) است و زمانی جنریت می‌شود که یک عامل با اولویت پایین‌تر نتواند هیچ مقدار سازگاری (<span dir="ltr">Consistent Value</span>) از دامنه خود انتخاب کند. این پیام به عاملی با بالاترین اولویت در میان عامل‌های درگیر در تناقض ارسال می‌شود.</li>
+</ul>
+<p dir="rtl" lang="fa">برای جلوگیری از ایجاد چرخه‌های بی‌انتها (<span dir="ltr">Cycles</span>) در الگوریتم‌های هم‌روند، یک ترتیب اولویت مشخص و ثابت بین عامل‌ها اعمال می‌شود.</p>
+
+<h3 id="۲-۲-چالش-ها-و-نقاط-ضعف-کلیدی-الگوریتم-abt" dir="rtl" lang="fa">۲.۲. چالش‌ها و نقاط ضعف کلیدی الگوریتم ABT</h3>
+<p dir="rtl" lang="fa">با وجود کامل بودن الگوریتم <span class="mono" dir="ltr">ABT</span>، سه مشکل عمده در پیاده‌سازی‌های واقعی آن رخ می‌دهد:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>نابرابری شدید بار محاسباتی و پیام‌ها (<span dir="ltr">Message &amp; Computational Imbalance</span>):</strong> عامل‌های دارای اولویت پایین‌تر بار بسیار سنگینی را متحمل می‌شوند؛ این عامل‌ها مجبورند به طور مداوم مقادیر دامنه خود را تغییر داده و پیام‌های <span class="mono" dir="ltr">nogood</span> تولید کنند، در حالی که ریشه اصلی عدم سازگاری معمولاً در انتخاب‌های عامل‌های اولویت بالا نهفته است.</li>
+<li dir="rtl" lang="fa"><strong>شناسایی دیرهنگام انتخاب‌های نادرست (<span dir="ltr">Delayed Conflict Detection</span>):</strong> اگر یک عامل اولویت‌بالا (مثلاً ریشه درخت جستجو) مقدار نامناسبی را انتخاب کند، عامل‌های لایه‌های پایین‌تر باید تمامی ترکیب‌های ممکن دامنه‌های خود را پیمایش کنند تا در نهایت با ارسال پیام‌های مداوم <span class="mono" dir="ltr">nogood</span>، عامل اولویت‌بالا مجبور به تغییر مقدار شود.</li>
+<li dir="rtl" lang="fa"><strong>سختی محاسباتی استخراج ترکیب‌های مینیمال (<span dir="ltr">NP-Hardness of Minimal Nogoods</span>):</strong> تولید پیام‌های <span class="mono" dir="ltr">nogood</span> بر اساس دیدگاه عامل (<span class="mono" dir="ltr">agent_view</span>) صورت می‌گیرد. یافتن مجموعه مینیمال (<span dir="ltr">Minimal Nogood</span>) که حداقل تعداد عامل‌ها را درگیر کند، خود یک مسئله <span class="mono" dir="ltr">NP-Hard</span> است. بنابراین عامل‌ها ناچارند از روش‌های حدسی (<span dir="ltr">Heuristics</span>) استفاده کنند.</li>
+</ol>
+
+<h2 id="۳-الگوریتم-جستجوی-تعهد-ضعیف-wcs" dir="rtl" lang="fa">۳. الگوریتم جستجوی تعهد ضعیف (WCS)<span class="h-en" dir="ltr">Weak-Commitment Search - WCS</span></h2>
+
+<h3 id="۳-۱-ایده-اصلی-و-تغییرات-نسبت-به-abt" dir="rtl" lang="fa">۳.۱. ایده اصلی و تغییرات نسبت به ABT</h3>
+<p dir="rtl" lang="fa">الگوریتم <span class="mono" dir="ltr">WCS</span> جهت برطرف کردن مشکل اولویت‌بندی ثابت در <span class="mono" dir="ltr">ABT</span> طراحی شده است. در این الگوریتم دو تغییر بنیادی اعمال شده است:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa"><strong>اولویت‌دهی پویا (<span dir="ltr">Dynamic Priority</span>):</strong> هرگاه عاملی نتواند هیچ مقدار سازگاری برای متغیر خود پیدا کند و ناچار به ارسال پیام <span class="mono" dir="ltr">nogood</span> شود، اولویت خود را تغییر داده و آن را به مقداری بالاتر از تمامی همسایگانش ارتقا می‌دهد:
+<div class="formula" dir="ltr" lang="en">Priority<sub>i</sub> = 1 + max<sub>j ∈ Neighbors(i)</sub> Priority<sub>j</sub></div>
+<p dir="rtl" lang="fa">با این کار، عاملی که دچار محدودیت شدید شده است، بلافاصله بالاترین اولویت را کسب کرده و سایر عامل‌ها موظف می‌شوند مقادیر خود را با انتخاب جدید آن هماهنگ کنند.</p></li>
+<li dir="rtl" lang="fa"><strong>استفاده از هیوریستیک حداقل تناقضات (<span dir="ltr">Min-Conflicts Heuristic</span>):</strong> در <span class="mono" dir="ltr">ABT</span> عامل‌ها اولین مقدار سازگار را انتخاب می‌کردند. در <span class="mono" dir="ltr">WCS</span>، عامل مقداری از دامنه خود را انتخاب می‌کند که تعداد تناقضات (<span dir="ltr">Conflicts</span>) با عامل‌های دارای اولویت پایین‌تر را کمینه (<span dir="ltr">Minimize</span>) سازد.</li>
+<li dir="rtl" lang="fa"><strong>ساختار پیام <span class="mono" dir="ltr">ok?</span>:</strong> در الگوریتم <span class="mono" dir="ltr">WCS</span>، پیام <span class="mono" dir="ltr">ok?</span> شامل دو مؤلفه است: مقدار متغیر (<span dir="ltr">Value</span>) و اولویت فعلی عامل (<span dir="ltr">Priority</span>).</li>
+</ol>
+
+<h3 id="۳-۲-روند-الگوریتمی-و-مقایسه-ساختاری" dir="rtl" lang="fa">۳.۲. روند الگوریتمی و مقایسه ساختاری</h3>
+<p dir="rtl" lang="fa">در جدول زیر مقایسه ساختاری الگوریتم <span class="mono" dir="ltr">ABT</span> و <span class="mono" dir="ltr">WCS</span> در مدیریت پیام‌ها خلاصه شده است:</p>
+<div class="table-scroll"><table dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">ویژگی الگوریتم</th><th dir="rtl" lang="fa">بک‌ترکینگ ناهمگام (<span class="mono" dir="ltr">ABT</span>)</th><th dir="rtl" lang="fa">جستجوی تعهد ضعیف (<span class="mono" dir="ltr">WCS</span>)</th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">ترتیب اولویت عامل‌ها</td><td dir="rtl" lang="fa">ثابت (<span dir="ltr">Static Priority</span>)</td><td dir="rtl" lang="fa">پویا (<span dir="ltr">Dynamic Priority</span>)</td></tr>
+<tr><td dir="rtl" lang="fa">محتوای پیام <span class="mono" dir="ltr">ok?</span></td><td dir="rtl" lang="fa">صرفاً مقدار متغیر (<span dir="ltr">Value</span>)</td><td dir="rtl" lang="fa">مقدار متغیر و اولویت فعلی (<span dir="ltr">Value + Priority</span>)</td></tr>
+<tr><td dir="rtl" lang="fa">استراتژی انتخاب مقدار</td><td dir="rtl" lang="fa">اولین مقدار سازگار با دیدگاه عامل</td><td dir="rtl" lang="fa">انتخاب مقدار بر اساس هیوریستیک <span class="mono" dir="ltr">Min-Conflicts</span></td></tr>
+<tr><td dir="rtl" lang="fa">ارسال پیام <span class="mono" dir="ltr">nogood</span></td><td dir="rtl" lang="fa">به عامل با اولویت بالاتر</td><td dir="rtl" lang="fa">به عامل با اولویت بالاتر + تغییر اولویت خود به <span class="mono" dir="ltr">1 + max_priority</span></td></tr>
+</tbody></table></div>
+
+<h3 id="۳-۳-ردپای-اجرایی-wcs-در-مسئله-۴-وزیر" dir="rtl" lang="fa">۳.۳. ردپای اجرایی WCS در مسئله ۴-وزیر<span class="h-en" dir="ltr">4-Queens Walkthrough</span></h3>
+<p dir="rtl" lang="fa">در مسئله ۴-وزیر با ۴ متغیر <span class="mono" dir="ltr">X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub>, X<sub>4</sub></span>:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa">ابتدا اولویت تمامی عامل‌ها برابر با صفر (<span class="mono" dir="ltr">Priority = 0</span>) قرار می‌گیرد. جهت شکستن تقارن در اولویت‌های مساوی، یک ترتیب قراردادی (مثلاً اندیس متغیرها) در نظر گرفته می‌شود.</li>
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">X<sub>4</sub></span> پس از دریافت وضعیت همسایگان متوجه وجود تناقض شدید می‌شود و هیچ مقداری در دامنه خود برای رفع تناقض نمی‌یابد.</li>
+<li dir="rtl" lang="fa">در الگوریتم <span class="mono" dir="ltr">WCS</span>، عامل <span class="mono" dir="ltr">X<sub>4</sub></span> پیام <span class="mono" dir="ltr">nogood</span> فرستاده و اولویت جدید خود را برابر با <span class="mono" dir="ltr">Priority(X<sub>4</sub>) = 1 + max(0, 0, 0) = 1</span> قرار می‌دهد.</li>
+<li dir="rtl" lang="fa">با کسب اولویت ۱، عامل <span class="mono" dir="ltr">X<sub>4</sub></span> از تمامی همسایگانش اولویت بالاتری پیدا کرده و ابتدا خانه خود را تثبیت می‌کند. سپس عامل‌های <span class="mono" dir="ltr">X<sub>1</sub></span> تا <span class="mono" dir="ltr">X<sub>3</sub></span> بر اساس استراتژی <span class="mono" dir="ltr">Min-Conflicts</span> مقادیر جدید را تطبیق می‌دهند و مسئله در چرخه‌های بسیار کمتری نسبت به <span class="mono" dir="ltr">ABT</span> به پاسخ همگرا می‌شود.</li>
+</ul>
+
+<h2 id="۴-ارزیابی-تجربی-و-تحلیل-انتقال-فاز-در-مسائل-csp" dir="rtl" lang="fa">۴. ارزیابی تجربی و تحلیل انتقال فاز در مسائل CSP<span class="h-en" dir="ltr">Experimental Evaluation &amp; Phase Transition</span></h2>
+
+<h3 id="۴-۱-نتایج-تجربی-روی-مسئله-n-وزیر" dir="rtl" lang="fa">۴.۱. نتایج تجربی روی مسئله N-وزیر<span class="h-en" dir="ltr">N-Queens Benchmark</span></h3>
+<p dir="rtl" lang="fa">در یک ارزیابی آزمایشگاهی روی ۱۰۰ مسئله <span class="mono" dir="ltr">N</span>-وزیر با مقداردهی اولیه تصادفی و سقف ۱۰۰۰ گام (<span class="mono" dir="ltr">Step Limit = 1000</span>)، سه الگوریتم <span class="mono" dir="ltr">ABT</span>، <span class="mono" dir="ltr">ABT</span> به همراه هیوریستیک <span class="mono" dir="ltr">Min-Conflicts</span> (موسوم به <span class="mono" dir="ltr">ABT+MC</span>)، و <span class="mono" dir="ltr">WCS</span> مقایسه شدند:</p>
+<div class="table-scroll"><table dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">ابعاد مسئله (<span class="mono" dir="ltr">N</span>)</th><th dir="rtl" lang="fa">نرخ حل <span class="mono" dir="ltr">ABT</span> (%)</th><th dir="rtl" lang="fa">میانگین گام <span class="mono" dir="ltr">ABT</span></th><th dir="rtl" lang="fa">نرخ حل <span class="mono" dir="ltr">ABT+MC</span> (%)</th><th dir="rtl" lang="fa">میانگین گام <span class="mono" dir="ltr">ABT+MC</span></th><th dir="rtl" lang="fa">نرخ حل <span class="mono" dir="ltr">WCS</span> (%)</th><th dir="rtl" lang="fa">میانگین گام <span class="mono" dir="ltr">WCS</span></th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">۵</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">۱۰۵.۴</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">۱۰۲.۰</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">۵۹.۰</td></tr>
+<tr><td dir="rtl" lang="fa">۱۰</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">—</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">—</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">۴۱.۵</td></tr>
+<tr><td dir="rtl" lang="fa">۵۰</td><td dir="rtl" lang="fa">۵۲%</td><td dir="rtl" lang="fa">۶۶۲.۰</td><td dir="rtl" lang="fa">۵۶%</td><td dir="rtl" lang="fa">۶۲۳.۰</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">۵۹.۰</td></tr>
+<tr><td dir="rtl" lang="fa">۱۰۰</td><td dir="rtl" lang="fa">۱۴%</td><td dir="rtl" lang="fa">۹۳۱.۴</td><td dir="rtl" lang="fa">۱۶%</td><td dir="rtl" lang="fa">—</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">۲۹.۰</td></tr>
+<tr><td dir="rtl" lang="fa">۱۰۰۰</td><td dir="rtl" lang="fa">۰%</td><td dir="rtl" lang="fa">— (شکست)</td><td dir="rtl" lang="fa">۰%</td><td dir="rtl" lang="fa">— (شکست)</td><td dir="rtl" lang="fa">۱۰۰%</td><td dir="rtl" lang="fa">~۲۹.۰</td></tr>
+</tbody></table></div>
+
+<h3 id="۴-۲-تحلیل-پدیده-انتقال-فاز-و-سختی-مسائل" dir="rtl" lang="fa">۴.۲. تحلیل پدیده انتقال فاز و سختی مسائل<span class="h-en" dir="ltr">Phase Transition</span></h3>
+<p dir="rtl" lang="fa">در جدول بالا مشاهده می‌شود که میانگین گام‌های <span class="mono" dir="ltr">WCS</span> برای ۱۰-وزیر (۴۱.۵) از ۵-وزیر (۵۹.۰) کمتر است و برای ابعاد ۱۰۰ و ۱۰۰۰ به مقادیر کمتری همگرا می‌شود. این رفتار به پدیده انتقال فاز (<span dir="ltr">Phase Transition</span>) در مسائل <span class="mono" dir="ltr">CSP</span> مربوط است:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa"><strong>مسائل کم‌محدودیت (<span dir="ltr">Under-constrained / Sparse</span>):</strong> فضای حالت دارای پاسخ‌های فراوانی است؛ بنابراین الگوریتم به سرعت به یکی از پاسخ‌ها دست می‌یابد.</li>
+<li dir="rtl" lang="fa"><strong>مسائل پرمحدودیت (<span dir="ltr">Over-constrained / Dense</span>):</strong> تناقضات شدید باعث می‌شوند که دامنه‌ها به سرعت هرس شده و شاخه‌های نادرست حذف شوند.</li>
+<li dir="rtl" lang="fa"><strong>سخت‌ترین مسائل (<span dir="ltr">Hardest Problems at Phase Transition</span>):</strong> مسائلی هستند که در منطقه مرزی و حد وسط محدودیت‌ها قرار دارند. در این حالت، نه پاسخ‌ها آن‌قدر زیادند که سریع پیدا شوند و نه محدودیت‌ها آن‌قدر شدیدند که فضا را سریع هرس کنند (مشابه درجه سختی در جدول سودوکو).</li>
+</ul>
+
+<h2 id="۵-الگوریتم-خروج-توزیع-شده-و-جستجوی-محلی-dba" dir="rtl" lang="fa">۵. الگوریتم خروج توزیع‌شده و جستجوی محلی (DBA)<span class="h-en" dir="ltr">Distributed Breakout Algorithm - DBA</span></h2>
+
+<h3 id="۵-۱-ایده-پایه-و-پارادایم-پایین-به-بالا" dir="rtl" lang="fa">۵.۱. ایده پایه و پارادایم پایین‌به‌بالا</h3>
+<p dir="rtl" lang="fa">الگوریتم <span class="mono" dir="ltr">DBA</span> یک الگوریتم ناهمگام/همگام بر پایه جستجوی محلی (<span dir="ltr">Distributed Local Search</span>) و ناکامل (<span dir="ltr">Incomplete</span>) است. بر خلاف <span class="mono" dir="ltr">ABT</span> و <span class="mono" dir="ltr">WCS</span> که سیستماتیک و کامل هستند، <span class="mono" dir="ltr">DBA</span> تضمینی برای یافتن جواب در صورت وجود ارائه نمی‌دهد، اما در عمل بسیار سریع عمل می‌کند.</p>
+
+<h3 id="۵-۲-مفهوم-مینیموم-شبه-محلی" dir="rtl" lang="fa">۵.۲. مفهوم مینیموم شبه‌محلی<span class="h-en" dir="ltr">Quasi-Local Minimum</span></h3>
+<p dir="rtl" lang="fa">یک عامل <span class="mono" dir="ltr">X<sub>i</sub></span> زمانی در یک مینیموم شبه‌محلی (<span dir="ltr">Quasi-Local Minimum</span>) گیر کرده است که دو شرط زیر هم‌زمان برقرار باشند:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa">عامل <span class="mono" dir="ltr">X<sub>i</sub></span> حداقل یک محدودیت نقض‌شده (<span dir="ltr">Violated Constraint</span>) داشته باشد.</li>
+<li dir="rtl" lang="fa">نه خود عامل <span class="mono" dir="ltr">X<sub>i</sub></span> و نه هیچ‌یک از همسایگان مستقیم آن نتوانند با تغییر مقدار متغیر خود، میزان بهبود (<span class="mono" dir="ltr">my_improvement</span>) را مثبت سازند (<span class="mono" dir="ltr">my_improvement ≤ 0</span>).</li>
+</ol>
+<p dir="rtl" lang="fa">مقدار بهبود عامل (<span class="mono" dir="ltr">my_improvement</span>) به صورت زیر تعریف می‌شود:</p>
+<div class="formula" dir="ltr" lang="en">my_improvement = Σ<sub>sat_after</sub> w<sub>ij</sub> − Σ<sub>violated_after</sub> w<sub>ij</sub></div>
+<p dir="rtl" lang="fa">که در آن <span class="mono" dir="ltr">w<sub>ij</sub></span> وزن یال (محدودیت) بین عامل <span class="mono" dir="ltr">i</span> و <span class="mono" dir="ltr">j</span> است.</p>
+
+<h3 id="۵-۳-مکانیزم-افزایش-وزن-محدودیت-ها" dir="rtl" lang="fa">۵.۳. مکانیزم افزایش وزن محدودیت‌ها<span class="h-en" dir="ltr">Weight Escalation</span></h3>
+<p dir="rtl" lang="fa">برای رهایی از مینیموم شبه‌محلی:</p>
+<ul dir="auto">
+<li dir="rtl" lang="fa">پس از اینکه عامل‌ها از طریق تبادل پیام متوجه شدند در یک مینیموم شبه‌محلی گیر کرده‌اند، وزن تمامی یال‌های نقض‌شده به اندازه ۱ واحد افزایش می‌یابد (<span class="mono" dir="ltr">w<sub>ij</sub> ← w<sub>ij</sub> + 1</span>).</li>
+<li dir="rtl" lang="fa">افزایش وزن محدودیت‌ها، مقادیر <span class="mono" dir="ltr">my_improvement</span> را تغییر داده، تقارن را می‌شکند و به عامل‌ها اجازه می‌دهد از بن‌بست محلی خارج شوند.</li>
+<li dir="rtl" lang="fa"><strong>شرط اجرای هم‌زمان:</strong> از بین عامل‌هایی که بیشترین مقدار بهبود مثبت را دارند، تنها عامل‌هایی که با یکدیگر همسایه مستقیم نیستند اجازه دارند مقادیر خود را به صورت موازی تغییر دهند تا از نوسان (<span dir="ltr">Oscillation</span>) جلوگیری شود.</li>
+</ul>
+
+<h3 id="۵-۴-ردپای-اجرایی-روی-گراف-۶-گرهی" dir="rtl" lang="fa">۵.۴. ردپای اجرایی روی گراف ۶-گرهی<span class="h-en" dir="ltr">6-Node Graph Coloring Walkthrough</span></h3>
+<p dir="rtl" lang="fa">در یک گراف ۶-گرهی برای رنگ‌آمیزی ۲-رنگی (آبی و قرمز) با وزن اولیه یال‌ها برابر ۱:</p>
+<ol dir="auto">
+<li dir="rtl" lang="fa">تمامی یال‌ها دارای وزن ۱ هستند و تمامی گره‌ها در ابتدا دچار تناقض می‌شوند.</li>
+<li dir="rtl" lang="fa">با محاسبه مقدار بهبود اولیه، مشخص می‌شود که برای تمامی گره‌های دارای تناقض <span class="mono" dir="ltr">my_improvement = 0</span> است؛ بنابراین تمام سیستم در یک مینیموم شبه‌محلی قرار دارد.</li>
+<li dir="rtl" lang="fa">وزن یال‌های نقض‌شده از ۱ به ۲ افزایش می‌یابد.</li>
+<li dir="rtl" lang="fa">با وزن جدید ۲، مقدار بهبود گره‌ها مجدداً محاسبه می‌شود؛ گره‌هایی با بهبود مثبت <span class="mono" dir="ltr">+1</span> ظاهر می‌شوند.</li>
+<li dir="rtl" lang="fa">گره‌های غیرمجاور با بالاترین میزان بهبود، مقادیر خود را تغییر داده و مسئله در گام بعدی به پاسخ نهایی همگرا می‌شود.</li>
+</ol>
+
+<h2 id="۶-مقایسه-پارادایم-های-بالا-به-پایین-و-پایین-به-بالا-و-توسعه-به-discop" dir="rtl" lang="fa">۶. مقایسه پارادایم‌های بالابه‌پایین و پایین‌به‌بالا و توسعه به DisCOP<span class="h-en" dir="ltr">Top-Down vs. Bottom-Up &amp; DisCOP</span></h2>
+
+<h3 id="۶-۱-مقایسه-تحلیلی-دو-پارادایم" dir="rtl" lang="fa">۶.۱. مقایسه تحلیلی دو پارادایم</h3>
+<div class="table-scroll"><table dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">معیار مقایسه</th><th dir="rtl" lang="fa">پارادایم بالا به پایین (<span dir="ltr">Top-Down: ABT, WCS</span>)</th><th dir="rtl" lang="fa">پارادایم پایین به بالا (<span dir="ltr">Bottom-Up: DBA</span>)</th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">کامل بودن (<span dir="ltr">Completeness</span>)</td><td dir="rtl" lang="fa">کامل (<span dir="ltr">Complete</span>) — تضمین کشف جواب یا اعلام عدم وجود آن</td><td dir="rtl" lang="fa">ناکامل (<span dir="ltr">Incomplete</span>) — احتمال گیر کردن در بهینه‌های محلی</td></tr>
+<tr><td dir="rtl" lang="fa">سرعت و زمان اجرا</td><td dir="rtl" lang="fa">کندتر در مسائل بسیار بزرگ به دلیل هزینه مدیریت اولویت‌ها</td><td dir="rtl" lang="fa">بسیار سریع در عمل (<span dir="ltr">Average-case fast</span>)</td></tr>
+<tr><td dir="rtl" lang="fa">بار ارتباطی (<span dir="ltr">Message Overhead</span>)</td><td dir="rtl" lang="fa">بالا (نیاز به مدیریت پیام‌های <span class="mono" dir="ltr">nogood</span> و <span class="mono" dir="ltr">ok?</span>)</td><td dir="rtl" lang="fa">پایین (تبادل محلی مقادیر بهبود و تغییرات وزن)</td></tr>
+<tr><td dir="rtl" lang="fa">کاربرد اصلی</td><td dir="rtl" lang="fa">مسائل حساس که نیاز به اثبات قطعی عدم وجود پاسخ دارند</td><td dir="rtl" lang="fa">مسائل بسیار بزرگ که سرعت اجرا در آن‌ها اولویت دارد</td></tr>
+</tbody></table></div>
+
+<h3 id="۶-۲-توسعه-به-مسائل-بهینه-سازی-محدودیت-توزیع-شده" dir="rtl" lang="fa">۶.۲. توسعه به مسائل بهینه‌سازی محدودیت توزیع‌شده<span class="h-en" dir="ltr">DisCOP / DCOP</span></h3>
+<p dir="rtl" lang="fa">در دنیای واقعی ممکن است ارضای تمامی محدودیت‌ها امکان‌پذیر نباشد. در این حالت مسئله <span class="mono" dir="ltr">DisCSP</span> به مسائل بهینه‌سازی محدودیت توزیع‌شده (<span dir="ltr">Distributed Constraint Optimization Problems</span> - <span class="mono" dir="ltr">DisCOP</span>) تعمیم می‌یابد. در <span class="mono" dir="ltr">DisCOP</span> هدف یافتن انتسابی است که هزینه نقض محدودیت‌ها را کمینه یا سودمندی کل (<span dir="ltr">Total Utility</span>) را بیشینه سازد.</p>
+
+<h2 id="۷-پرسش-ها-و-پاسخ-های-کلاسی" dir="rtl" lang="fa">۷. پرسش‌ها و پاسخ‌های کلاسی<span class="h-en" dir="ltr">Classroom Questions &amp; Answers - Q&amp;A</span></h2>
+<p dir="rtl" lang="fa">تمامی پرسش‌ها و پاسخ‌های این بخش منحصراً از متن مکالمات و سوالات مطرح‌شده در کلاس درس جلسه دهم استخراج شده‌اند.</p>
+<div class="qa-list">
+<details class="qa"><summary><span><strong>پرسش ۱:</strong> معنی و مفهوم دقیق واژه «هیوریستیک» (<span dir="ltr">Heuristic</span>) چیست و چرا به این روش‌ها هیوریستیک می‌گویند؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> واژه هیوریستیک به معنای حدس، گمان یا قانون سرانگشتی (<span dir="ltr">Rule of Thumb</span>) است. هیوریستیک روشی است که اثبات تئوریک و ریاضی دقیق برای تضمین عملکرد آن وجود ندارد (اگر اثبات قطعی داشت، به آن تئوری یا قضیه گفته می‌شد). با این حال، هیوریستیک‌ها معمولاً از تئوری نشأت گرفته‌اند و در عمل باعث جهت‌دهی درست به فضای جستجو، هرس سریع‌تر شاخه‌ها و دسترسی بسیار سریع‌تر به پاسخ می‌شوند.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۲:</strong> چرا در الگوریتم‌های هم‌روند <span class="mono" dir="ltr">DisCSP</span>، هنگامی که اولویت چند عامل مساوی است، حتماً باید یک ترتیب قراردادی (مثل الفبا یا اندیس) اعمال کنیم؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> در سیستم‌های هم‌روند اگر اولویت عامل‌ها مساوی باشد و همه هم‌زمان تصمیم به تغییر وضعیت بگیرند، مشکل چرخه (<span dir="ltr">Cycle</span>) و نوسان مداوم رخ می‌دهد (مثلاً همه هم‌زمان از قرمز به آبی تغییر رنگ می‌دهند و دوباره همه با هم به قرمز برمی‌گردند). قرارداد کردن یک اولویت جزئی (مثل اندیس متغیرها) باعث شکستن تقارن و دستیابی به همگرایی می‌شود.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۳:</strong> در الگوریتم <span class="mono" dir="ltr">WCS</span>، اولویت جدید یک عامل هنگام بروز بک‌ترک چگونه فرمول‌بندی می‌شود و این تغییر چه تأثیری دارد؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> هنگامی که عاملی نتواند هیچ مقدار سازگاری انتخاب کند، اولویت جدید آن به صورت <span class="mono" dir="ltr">Priority = 1 + max(Neighbors' Priorities)</span> محاسبه می‌شود. این تغییر باعث می‌شود عامل تحت محدودیت، بالاترین اولویت را در میان همسایگان خود کسب کند. در نتیجه بار تغییر مقادیر بر دوش سایر عامل‌ها افتاده و متغیرهای بحرانی سریع‌تر مقداردهی می‌شوند.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۴:</strong> در الگوریتم <span class="mono" dir="ltr">WCS</span>، وقتی پیام <span class="mono" dir="ltr">nogood</span> ارسال می‌شود، عامل دریافت‌کننده با مقدار قبلی متغیر چه می‌کند؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> عامل دریافت‌کننده، آن ترکیب ناسازگار را از دیدگاه محلی خود (<span class="mono" dir="ltr">agent_view</span>) حذف کرده و سپس با اعمال هیوریستیک حداقل تناقضات (<span class="mono" dir="ltr">Min-Conflicts</span>)، مقداری را انتخاب می‌کند که کمترین تداخل را با عامل‌های اولویت پایین‌تر داشته باشد.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۵:</strong> چرا در ارزیابی تجربی مسئله ۱۰-وزیر با الگوریتم <span class="mono" dir="ltr">WCS</span>، تعداد گام‌ها (۴۱.۵) از ۵-وزیر (۵۹) کمتر است؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> این مسئله به پدیده انتقال فاز (<span dir="ltr">Phase Transition</span>) در مسائل <span class="mono" dir="ltr">CSP</span> مربوط است. سخت‌ترین مسائل <span class="mono" dir="ltr">CSP</span> آن‌هایی هستند که در حد وسط تراکم محدودیت‌ها قرار دارند. وقتی محدودیت‌ها بسیار زیاد باشند، دامنه متغیرها سریع هرس شده و پاسخ سریع‌تر پیدا می‌شود؛ وقتی محدودیت‌ها کم باشند، پاسخ‌های فراوانی وجود دارد. مسائل با ابعاد متوسط که در نقطه انتقال فاز قرار دارند، بیشترین گام محاسباتی را نیاز دارند (مشابه درجه سختی در سودوکو).</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۶:</strong> اگر در الگوریتم <span class="mono" dir="ltr">ABT</span> سقف ۱۰۰۰ گام را برداریم، آیا نرخ حل برای مسئله ۵۰ و ۱۰۰ وزیر بهبود می‌یابد؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> خیر، در <span class="mono" dir="ltr">ABT</span> به دلیل اولویت‌بندی ثابت (<span dir="ltr">Static Priority</span>)، با افزایش تعداد متغیرها و محدودیت‌ها، تعداد پیام‌ها و چرخه‌های جستجو به صورت نمایی (<span dir="ltr">Exponential</span>) رشد می‌کند و الگوریتم دچار گلوگاه می‌شود؛ در حالی که در <span class="mono" dir="ltr">WCS</span> تغییر پویا باعث جهش شگفت‌انگیز در کارایی می‌شود.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۷:</strong> مفهوم «مینیموم شبه‌محلی» (<span dir="ltr">Quasi-Local Minimum</span>) در الگوریتم <span dir="ltr">Breakout</span> چیست و چگونه تشخیص داده می‌شود؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> عاملی در مینیموم شبه‌محلی قرار دارد که حداقل یک محدودیت نقض‌شده داشته باشد و نه خودش و نه هیچ‌یک از همسایگانش نتوانند با تغییر مقدار، بهبود مثبت (<span class="mono" dir="ltr">my_improvement &gt; 0</span>) ایجاد کنند. در این حالت، الگوریتم با افزایش وزن یال‌های نقض‌شده سیستم را از بن‌بست خارج می‌کند.</p></div></details>
+<details class="qa"><summary><span><strong>پرسش ۸:</strong> آیا اثبات کامل بودن الگوریتم <span class="mono" dir="ltr">WCS</span> برای سرفصل امتحانی درس اهمیت دارد؟</span></summary><div class="qa-a" dir="rtl" lang="fa"><p><strong>پاسخ استاد:</strong> خیر، اثبات تئوریک کامل بودن <span class="mono" dir="ltr">WCS</span> در مراجع علمی وجود دارد اما اثبات ریاضی آن جزو سرفصل‌های امتحانی درس نیست و نیازی به حفظ آن نیست، اما دانستن کامل بودن <span class="mono" dir="ltr">WCS</span> و ناکامل بودن <span class="mono" dir="ltr">DBA</span> بسیار مهم است.</p></div></details>
+</div>
+
+<h2 id="۸-واژه-نامه-تخصصی" dir="rtl" lang="fa">۸. واژه‌نامه تخصصی جلسه دهم<span class="h-en" dir="ltr">Technical Glossary</span></h2>
+<div class="table-scroll"><table class="glossary-table" dir="rtl" lang="fa"><thead><tr><th dir="rtl" lang="fa">اصطلاح فارسی</th><th dir="ltr" lang="en">معادل دقیق انگلیسی</th><th dir="rtl" lang="fa">تعریف و کاربرد در درس</th></tr></thead><tbody>
+<tr><td dir="rtl" lang="fa">جستجوی تعهد ضعیف</td><td dir="ltr" lang="en"><span class="mono">Weak-Commitment Search (WCS)</span></td><td dir="rtl" lang="fa">الگوریتمی در <span class="mono" dir="ltr">DisCSP</span> که با تغییر پویای اولویت‌ها و هیوریستیک <span class="mono" dir="ltr">Min-Conflicts</span> بر چالش‌های <span class="mono" dir="ltr">ABT</span> غلبه می‌کند.</td></tr>
+<tr><td dir="rtl" lang="fa">اولویت‌دهی پویا</td><td dir="ltr" lang="en"><span class="mono">Dynamic Priority</span></td><td dir="rtl" lang="fa">راهبردی که در آن اولویت عامل‌ها بر اساس میزان محدودیت و بروز بک‌ترک در طول زمان تغییر می‌کند.</td></tr>
+<tr><td dir="rtl" lang="fa">هیوریستیک حداقل تناقضات</td><td dir="ltr" lang="en"><span class="mono">Min-Conflicts Heuristic</span></td><td dir="rtl" lang="fa">استراتژی انتخاب مقداری از دامنه که تعداد محدودیت‌های نقض‌شده با عامل‌های اولویت پایین‌تر را کمینه می‌سازد.</td></tr>
+<tr><td dir="rtl" lang="fa">الگوریتم خروج توزیع‌شده</td><td dir="ltr" lang="en"><span class="mono">Distributed Breakout Algorithm (DBA)</span></td><td dir="rtl" lang="fa">الگوریتم جستجوی محلی توزیع‌شده که برای رهایی از بهینه‌های محلی از افزایش وزن محدودیت‌ها استفاده می‌کند.</td></tr>
+<tr><td dir="rtl" lang="fa">مینیموم شبه‌محلی</td><td dir="ltr" lang="en"><span class="mono">Quasi-Local Minimum</span></td><td dir="rtl" lang="fa">وضعیتی توزیع‌شده که در آن عامل دارای تناقض و همسایگانش هیچ گام بهبودی مستقیمی برای کاهش تناقضات ندارند.</td></tr>
+<tr><td dir="rtl" lang="fa">افزایش وزن محدودیت</td><td dir="ltr" lang="en"><span class="mono">Weight Escalation</span></td><td dir="rtl" lang="fa">مکانیزم افزایش وزن یال‌های نقض‌شده جهت تغییر تابع بهبود و خروج از بهینه‌های محلی.</td></tr>
+<tr><td dir="rtl" lang="fa">انتقال فاز</td><td dir="ltr" lang="en"><span class="mono">Phase Transition</span></td><td dir="rtl" lang="fa">نقطه مرزی در فضای مسائل <span class="mono" dir="ltr">CSP</span> که در آن سختی مسئله به اوج خود می‌رسد.</td></tr>
+<tr><td dir="rtl" lang="fa">بهینه‌سازی محدودیت توزیع‌شده</td><td dir="ltr" lang="en"><span class="mono">Distributed Constraint Optimization (DisCOP/DCOP)</span></td><td dir="rtl" lang="fa">تعمیم <span class="mono" dir="ltr">DisCSP</span> به مسائلی که هدف آن کمینه‌سازی هزینه تناقضات است.</td></tr>
+</tbody></table></div>
+      </div>
+
+      <div class="session-foot-note">
+        این صفحه یادداشت مطالعاتی دانشجویان بر اساس جلسهٔ کلاس درس سیستم‌های چندعامله (دکتر منیره عبدوس) است و جایگزین اعلام‌های رسمی استاد نیست.
+        <br>منبع: جزوهٔ اختصاصی جلسه ۱۰.
+      </div>
+
+      <nav class="session-nav" aria-label="ناوبری جلسات">
+        <a class="prev" href="session-09.html"><span class="sn-label">جلسهٔ قبل</span><span class="sn-title">جلسه ۰۹ — هایپر رزولوشن، نوگود و الگوریتم بک‌ترکینگ ناهمگام (ABT)</span></a>
+      </nav>
+    </article>
+
+    <aside class="toc" data-toc aria-label="فهرست مطالب">
+      <div class="toc-title">در این صفحه</div>
+      <ol><li><a href="#۱-مقدمه-و-چارچوب-مفهومی">۱. مقدمه و چارچوب مفهومی</a></li>
+<li><a href="#۲-مرور-الگوریتم-بک-ترکینگ-ناهمگام-و-چالش-های-کلیدی-آن">۲. مرور الگوریتم بک‌ترکینگ ناهمگام و چالش‌های کلیدی آن</a></li>
+<li class="toc-sub"><a href="#۲-۱-مکانیزم-تبادل-پیام-در-abt">۲.۱. مکانیزم تبادل پیام در ABT</a></li>
+<li class="toc-sub"><a href="#۲-۲-چالش-ها-و-نقاط-ضعف-کلیدی-الگوریتم-abt">۲.۲. چالش‌ها و نقاط ضعف کلیدی الگوریتم ABT</a></li>
+<li><a href="#۳-الگوریتم-جستجوی-تعهد-ضعیف-wcs">۳. الگوریتم جستجوی تعهد ضعیف (WCS)</a></li>
+<li class="toc-sub"><a href="#۳-۱-ایده-اصلی-و-تغییرات-نسبت-به-abt">۳.۱. ایده اصلی و تغییرات نسبت به ABT</a></li>
+<li class="toc-sub"><a href="#۳-۲-روند-الگوریتمی-و-مقایسه-ساختاری">۳.۲. روند الگوریتمی و مقایسه ساختاری</a></li>
+<li class="toc-sub"><a href="#۳-۳-ردپای-اجرایی-wcs-در-مسئله-۴-وزیر">۳.۳. ردپای اجرایی WCS در مسئله ۴-وزیر</a></li>
+<li><a href="#۴-ارزیابی-تجربی-و-تحلیل-انتقال-فاز-در-مسائل-csp">۴. ارزیابی تجربی و تحلیل انتقال فاز در مسائل CSP</a></li>
+<li class="toc-sub"><a href="#۴-۱-نتایج-تجربی-روی-مسئله-n-وزیر">۴.۱. نتایج تجربی روی مسئله N-وزیر</a></li>
+<li class="toc-sub"><a href="#۴-۲-تحلیل-پدیده-انتقال-فاز-و-سختی-مسائل">۴.۲. تحلیل پدیده انتقال فاز و سختی مسائل</a></li>
+<li><a href="#۵-الگوریتم-خروج-توزیع-شده-و-جستجوی-محلی-dba">۵. الگوریتم خروج توزیع‌شده و جستجوی محلی (DBA)</a></li>
+<li class="toc-sub"><a href="#۵-۱-ایده-پایه-و-پارادایم-پایین-به-بالا">۵.۱. ایده پایه و پارادایم پایین‌به‌بالا</a></li>
+<li class="toc-sub"><a href="#۵-۲-مفهوم-مینیموم-شبه-محلی">۵.۲. مفهوم مینیموم شبه‌محلی</a></li>
+<li class="toc-sub"><a href="#۵-۳-مکانیزم-افزایش-وزن-محدودیت-ها">۵.۳. مکانیزم افزایش وزن محدودیت‌ها</a></li>
+<li class="toc-sub"><a href="#۵-۴-ردپای-اجرایی-روی-گراف-۶-گرهی">۵.۴. ردپای اجرایی روی گراف ۶-گرهی</a></li>
+<li><a href="#۶-مقایسه-پارادایم-های-بالا-به-پایین-و-پایین-به-بالا-و-توسعه-به-discop">۶. مقایسه پارادایم‌های بالابه‌پایین و پایین‌به‌بالا و توسعه به DisCOP</a></li>
+<li class="toc-sub"><a href="#۶-۱-مقایسه-تحلیلی-دو-پارادایم">۶.۱. مقایسه تحلیلی دو پارادایم</a></li>
+<li class="toc-sub"><a href="#۶-۲-توسعه-به-مسائل-بهینه-سازی-محدودیت-توزیع-شده">۶.۲. توسعه به مسائل بهینه‌سازی محدودیت توزیع‌شده</a></li>
+<li><a href="#۷-پرسش-ها-و-پاسخ-های-کلاسی">۷. پرسش‌ها و پاسخ‌های کلاسی</a></li>
+<li><a href="#۸-واژه-نامه-تخصصی">۸. واژه‌نامه تخصصی</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-brand" style="margin-bottom:14px">
+      <span class="brand-logo" aria-hidden="true"><img src="../assets/img/mas-logo.svg" alt=""></span>
+      <span><strong>سیستم‌های چندعامله</strong><span>MAS · Multi-Agent Systems</span></span>
+    </div>
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> — سیستم‌های چندعامله · یادداشت‌های درسی دانشجویان</span>
+      <span class="mono">MAS · Multi-Agent Systems</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/mas-fun.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
